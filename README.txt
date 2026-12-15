@@ -1,8 +1,10 @@
 Pokérole – Combat Flow
-by Joberl · Foundry VTT V13–V14 · Pokérole system 0.6.8+ · English / German
+by Shiraori Askiras · Foundry VTT V13–V14 · Pokérole system 0.6.8+ · English / German
 
 Makes the Pokérole battle flow easy to follow: rounds, actions, reactions,
 trainers, a move menu, Will and a VS screen. Every feature can be switched off.
+
+Support my work: https://ko-fi.com/shiraori_askiras
 
 INSTALL
 Paste this manifest URL into Foundry (Add-on Modules → Install Module):
