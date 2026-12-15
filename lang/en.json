@@ -1,0 +1,721 @@
+{
+  "PKCOMBAT": {
+    "HUD": {
+      "Title": "Battle Flow",
+      "Toggle": "Open/close Battle Flow as a separate window",
+      "Round": "Round",
+      "Pass": "Pass",
+      "PassTooltip": "A pass is one full cycle through the initiative order. A round consists of several passes, until nobody has actions left or a whole pass goes by without anyone acting.",
+      "Turn": "Current turn",
+      "NextAction": "Next action",
+      "Successes": "successes",
+      "NextTooltip": "Required successes from the Multiple Actions chart (1st action 1 success, 2nd action 2 successes …)",
+      "NoActions": "No actions left this round",
+      "ActionsThisTurn": "Actions this turn",
+      "EndTurn": "End turn",
+      "PassRound": "Done for this round",
+      "PassRoundTooltip": "Take no more turns this round (skipped in the turn order). Remaining actions can still be used for reactions. Not the same as \"End turn\".",
+      "UpNext": "Up next",
+      "PrevTurn": "Previous turn",
+      "EndRound": "End round and start the next one",
+      "NoCombat": "No active combat.",
+      "NotStarted": "The combat has not started yet.",
+      "LegendFree": "Action left",
+      "LegendUsed": "Action used",
+      "LegendReaction": "Reaction ready",
+      "LegendPassed": "Done for the round",
+      "Reaction": {
+        "ready": "Reaction available this turn (also during one's own turn – just not against one's own action)",
+        "used": "Already reacted this turn",
+        "none": "Cannot react (no actions left)",
+        "click": "Click to toggle"
+      },
+      "LegendRecharge": "Must recharge"
+    },
+    "Tracker": {
+      "ActionsTooltip": "{remaining} of {max} actions left",
+      "ClashReady": "Clash still available this round",
+      "ClashUsed": "Clash already used this round",
+      "EvadeReady": "Evade still available this round",
+      "EvadeUsed": "Evade already used this round"
+    },
+    "Difficulty": {
+      "Troublesome": "Troublesome",
+      "Challenging": "Challenging",
+      "Hard": "Hard",
+      "VeryHard": "Very Hard",
+      "AlmostImpossible": "Almost Impossible"
+    },
+    "Reason": {
+      "exhausted": "Nobody can take another turn this round (no actions left or done for the round).",
+      "idle": "A whole pass went by without anyone using an action.",
+      "manual": "The GM ended the round.",
+      "trainers": "All trainers had their turn before the end of the round."
+    },
+    "Dialog": {
+      "RoundEndTitle": "Round {round} over?",
+      "RoundEndContent": "Start round {round} and reset all actions?"
+    },
+    "Chat": {
+      "Speaker": "Battle",
+      "RoundStarts": "Round {round} begins",
+      "RoundHint": "Everyone has 5 actions again.",
+      "CollapseHint": "Click to expand/collapse"
+    },
+    "Notify": {
+      "YourTurn": "It's {name}'s turn!",
+      "SecondReaction": "{name} already reacted this turn – only one reaction per turn is allowed."
+    },
+    "Keybind": {
+      "ToggleHud": "Toggle battle HUD",
+      "endTurn": "End turn",
+      "toggleMoveMenu": "Collapse/expand move menu",
+      "rollInitiative": "Roll initiative (selected tokens)",
+      "panCurrent": "Pan to the active combatant"
+    },
+    "Settings": {
+      "smartTurns": {
+        "Name": "Smart turn order",
+        "Hint": "Skips combatants without actions and combatants who passed, and counts passes within a round. Replaces the system's turn order."
+      },
+      "roundEndMode": {
+        "Name": "Automatic end of round",
+        "Hint": "What happens when the round is over by the rules.",
+        "off": "Off (end rounds manually)",
+        "ask": "Ask the GM",
+        "auto": "Start the next round automatically"
+      },
+      "idleRoundEnd": {
+        "Name": "Round ends after a pass without actions",
+        "Hint": "If a whole pass goes by without anyone using an action, the round is over."
+      },
+      "reactionLimit": {
+        "Name": "One reaction per turn",
+        "Hint": "Actions outside one's own turn count as reactions, as do Clash/Evade and, during one's own turn, a further action with a different move (same move = successive action). The bolt can be toggled by hand. Warn: notification and a whisper to the GM. Block: a second reaction during other combatants' turns is not possible.",
+        "off": "Display only",
+        "warn": "Warn",
+        "block": "Block"
+      },
+      "allowPass": {
+        "Name": "Allow \"Done for this round\"",
+        "Hint": "Combatants can declare themselves done for the rest of the round. They are skipped in the turn order but can still react with their remaining actions."
+      },
+      "chatRoundCards": {
+        "Name": "Round start in chat",
+        "Hint": "Posts a short card to the chat at the start of every round (including why the last round ended)."
+      },
+      "trackerEnhance": {
+        "Name": "Enhance combat tracker",
+        "Hint": "Adds one tidy status line to every combat tracker row: actions, reaction, Clash/Evade and \"done\", plus the current pass in the header."
+      },
+      "hudAutoOpen": {
+        "Name": "Also open Battle Flow as a window",
+        "Hint": "Additionally opens the separate Battle Flow window when combat starts. It can always be opened with Shift + K or the button in the combat tracker."
+      },
+      "turnNotify": {
+        "Name": "Notify me on my turn",
+        "Hint": "Shows a notification when one of your combatants is up."
+      },
+      "dockIcons": {
+        "Name": "Show in Carousel Combat Tracker",
+        "Hint": "Shows actions, reaction and \"done\" as system icons on the Carousel Combat Tracker portraits. Its \"Show System Icons\" setting must be set to \"Resource\" or \"Both\"."
+      },
+      "trackerPanel": {
+        "Name": "Battle Flow in the combat tracker",
+        "Hint": "Shows whose turn it is, the successes needed for the next action and the \"End turn\" and \"Done for this round\" buttons at the top of the combat tracker, so no separate window is needed."
+      },
+      "recharge": {
+        "Name": "Automatic recharge",
+        "Hint": "When damage is rolled with a \"Must Recharge\" move (i.e. it hit), the user gets the \"Must Recharge\" condition and spends that many actions at the start of the next round. Stacks, persists when switched out and can also be set by hand under Status Conditions on the sheet."
+      },
+      "shieldMoves": {
+        "Name": "Shield Moves",
+        "Hint": "Only one Shield Move per round (warning). Shield Moves in consecutive rounds automatically get Low Accuracy (included in the accuracy roll). A round without one resets the streak."
+      },
+      "shieldProgression": {
+        "Name": "Low Accuracy for shield streaks",
+        "Hint": "The rulebook gives 2, then 4 and calls it \"exponential\".",
+        "double": "Double (2, 4, 8, 16 …)",
+        "linear": "Steps of two (2, 4, 6, 8 …)"
+      },
+      "chargeMoves": {
+        "Name": "Charge Moves",
+        "Hint": "If the accuracy roll of a Charge Move succeeds, the user starts charging. On its next own turn the damage roll unleashes it, automatically costing another action."
+      },
+      "timers": {
+        "Name": "Round timers",
+        "Hint": "The GM can give combatants round timers (e.g. Fire Spin 4 rounds, optionally with ongoing damage). They count down at the end of each round."
+      },
+      "roundEndSummary": {
+        "Name": "End-of-round checklist",
+        "Hint": "Posts a chat card at the end of every round with ongoing damage, expired timers, recharge, charge moves and shield streaks."
+      },
+      "roundEndAlways": {
+        "Name": "Checklist even when empty",
+        "Hint": "Posts the end-of-round card even when there is nothing to do (switching reminder)."
+      },
+      "trainerRules": {
+        "Name": "Trainer actions (official/wild)",
+        "Hint": "Distinguishes official and wild battles. Trainers don't need to be in the initiative: they are found through their Pokémon, their actions are shown in Battle Flow and reset with everyone else. In the fray (wild only) every command costs a trainer action. If a trainer in the Trainer Area is a combatant after all, it gets one turn before the end of the round instead of initiative turns."
+      },
+      "defaultBattleMode": {
+        "Name": "Default battle type",
+        "Hint": "Battle type for new combats. Can be switched per combat in Battle Flow at any time."
+      },
+      "trainerEndPhase": {
+        "Name": "Trainer phase before the end of the round",
+        "Hint": "Before a round ends, the trainers take their turn one after another (order = initiative of their fastest Pokémon): switch Pokémon for free, enter/leave the fray, trainer actions. After the last trainer the next round starts. Only when trainers take part in the combat."
+      },
+      "switchInitiative": {
+        "Name": "Initiative for switched-in Pokémon",
+        "Hint": "Pokémon joining during a round or in the trainer phase automatically roll initiative at the start of the next round. Trainer Pokémon switched in mid-round can't act until then."
+      },
+      "dockPhase": {
+        "Name": "Trainer phase in the carousel",
+        "Hint": "Shows the trainer phase as a banner below the Carousel Combat Tracker (trainers in order, current one highlighted) and dims the Pokémon portraits."
+      },
+      "trainerListStyle": {
+        "Name": "Trainer list",
+        "Hint": "Compact: small trainer portraits side by side (details in the tooltip) – good for large groups. List: one row per trainer with name and Pokémon.",
+        "compact": "Compact",
+        "list": "List"
+      },
+      "battleReport": {
+        "Name": "Battle report",
+        "Hint": "Records the combat and posts a summary to the chat when it ends (highlights, KOs)."
+      },
+      "battleReportJournal": {
+        "Name": "Battle report as journal",
+        "Hint": "Also creates a detailed report as a journal entry in the \"Battle Reports\" folder (table per Pokémon)."
+      },
+      "battleReportPublic": {
+        "Name": "Battle report visible to players",
+        "Hint": "Players may read the journal entry."
+      },
+      "moveMenu": {
+        "Name": "Move menu",
+        "Hint": "Shows the moves of your selected Pokémon at the bottom of the screen like in the games (click = use move, right-click = open move). Automatic = off when Argon Combat HUD is active.",
+        "auto": "Automatic (off with Argon)",
+        "on": "On",
+        "off": "Off"
+      },
+      "moveMenuHideUi": {
+        "Name": "Hide macro bar & player list",
+        "Hint": "Hides the macro hotbar and the player list while the move menu is open."
+      },
+      "autoManeuver": {
+        "Name": "Recognise maneuvers automatically",
+        "Hint": "When one of the standard maneuvers (Struggle, Clash, Evasion, Run Away …) is dragged onto a Pokémon or trainer, e.g. from a compendium, it is marked as a typeless maneuver instead of a move."
+      },
+      "statusChecks": {
+        "Name": "Turn-start checks for conditions",
+        "Hint": "When a Pokémon with Sleep, Confusion, In Love, Burn or Frozen is up, a card with the matching roll from the rulebook appears (pain penalty included)."
+      },
+      "ownCarousel": {
+        "Name": "Own carousel tracker",
+        "Hint": "Shows an initiative bar with portraits, actions, reaction and the trainer phase at the top centre – for tables without theripper93's \"Carousel Combat Tracker\". Automatic = only when that module is not active.",
+        "auto": "Automatic (only without Ripper's carousel)",
+        "on": "On",
+        "off": "Off"
+      },
+      "portraitSource": {
+        "Name": "Portrait image in bar and Battle Flow",
+        "Hint": "Which image the own carousel and Battle Flow show. Automatic = token image, unless it is a Pokémon Assets sprite sheet (whole animation in one image) – then the actor image.",
+        "auto": "Automatic (sprite sheets → actor image)",
+        "actor": "Always actor image",
+        "token": "Always token image"
+      },
+      "damageUndo": {
+        "Name": "Undo damage",
+        "Hint": "Adds a button under every \"Applied X damage\" message that gives the damage back (incl. fainting and pain penalty). Visible to the GM and whoever applied the damage."
+      },
+      "turnSound": {
+        "Name": "Turn notice: sound",
+        "Hint": "Plays a short sound when one of your Pokémon (or your trainer in the trainer phase) is up."
+      },
+      "turnPan": {
+        "Name": "Turn notice: camera and selection",
+        "Hint": "Pans to the token on your turn and selects it – which also opens the move menu right away."
+      },
+      "chatCollapse": {
+        "Name": "Collapse old combat cards",
+        "Hint": "Round cards, round end, trainer phase and turn-start checks from earlier rounds collapse to their title line. Click the title to open them again."
+      },
+      "moveMenuTargetHint": {
+        "Name": "Move menu: target hint",
+        "Hint": "Shows each move's target (single target, all foes, area …) and warns with \"!\" when the number of your marked targets doesn't fit."
+      },
+      "startAssistant": {
+        "Name": "Combat start assistant",
+        "Hint": "When starting a combat, a short dialog asks for official/wild battle, rolls initiative for NPCs, shows missing initiative and trainer links and adds missing maneuvers."
+      },
+      "combatCleanup": {
+        "Name": "Clean up at combat end",
+        "Hint": "When a combat is deleted: remove stat buffs/debuffs and battle-only conditions (Flinch, Confusion, Disabled, Recharge, optionally In Love). Burn, Poison, Paralysis, Sleep, Frozen and Fainted stay.",
+        "ask": "Ask",
+        "auto": "Automatic (default selection)",
+        "off": "Off"
+      },
+      "commandCheck": {
+        "Name": "Command roll from 3 Pokémon",
+        "Hint": "Rulebook p. 66: if a trainer commands 3 or more Pokémon in the initiative, each rolls Insight at the start of its turn and needs as many successes as Pokémon are commanded (part of the turn-start checks)."
+      },
+      "reactPrompt": {
+        "Name": "Reaction prompt",
+        "Hint": "When one of your Pokémon is hit, a card appears bottom right with the attack, the successes to beat and buttons for Clash, Evade and reaction/shield moves.",
+        "players": "Player Pokémon only",
+        "all": "NPCs too (GM)",
+        "off": "Off"
+      }
+    },
+    "Recharge": {
+      "Tooltip": "Must recharge {count} action(s) next round ({moves}).",
+      "Click": "Click: remove one recharge",
+      "Added": "<strong>{name}</strong> hit with {move} and must recharge next round ({count} in total).",
+      "Spent": "<strong>{name}</strong> recharges: the first {count} action(s) of this round are spent ({moves}).",
+      "Condition": "Must Recharge",
+      "Description": "{count} action(s) at the start of the round ({moves})"
+    },
+    "Shield": {
+      "UsedTooltip": "Shield Move used this round (streak: {streak} round(s)). Next round: Low Accuracy {next}.",
+      "StreakTooltip": "Shield streak: {streak} round(s). A Shield Move this round gets Low Accuracy {penalty}. A round without one resets it.",
+      "AlreadyUsed": "{name} already used a Shield Move this round – only one per round is allowed.",
+      "PenaltyApplied": "Shield streak: {name} gets Low Accuracy {penalty} (included in the accuracy modifier).",
+      "Card": "<strong>{name}</strong> uses {move} again: Low Accuracy {penalty}.",
+      "Next": "Next Shield Move",
+      "LowAcc": "Low Accuracy"
+    },
+    "Charge": {
+      "Tooltip": "Charging {move} – unleash on its next own turn (roll damage, costs another action). Can still Evade, can only Clash with this move.",
+      "Click": "Click: cancel charging",
+      "Card": "<strong>{name}</strong> is charging {move}!",
+      "Unleash": "{name} can unleash {move} now – roll damage.",
+      "UnleashShort": "Unleash now",
+      "NotCharged": "{move} is a Charge Move and has not been charged yet.",
+      "SameTurn": "{move} was only charged this turn – it is unleashed on the next own turn.",
+      "Skip": "{move}: no charge needed ({reason}).",
+      "Double": "{move} needs two charge actions in {reason}.",
+      "StillCharging": "{move} is still charging – one more charge action is needed.",
+      "Continue": "{name} keeps charging {move} (second charge action).",
+      "RollDamage": "{move}: roll damage"
+    },
+    "Timer": {
+      "Tooltip": "{label}: {rounds} round(s) left",
+      "TooltipOngoing": "{label}: ongoing damage (2 dice at the end of the round), {rounds} round(s) left",
+      "Click": "Click to remove",
+      "AddTooltip": "Add a round timer (e.g. ongoing damage, blocked, effects with a duration in rounds)",
+      "AddTitle": "Round timer for {name}",
+      "Add": "Add",
+      "Label": "Label",
+      "LabelPlaceholder": "e.g. Fire Spin, Blocked, Leech Seed",
+      "Rounds": "Rounds",
+      "Ongoing": "Ongoing damage",
+      "OngoingHint": "Ongoing damage: 2 dice of typeless damage at the end of every round. Several sources don't stack – only the first one counts.",
+      "DefaultLabel": "Round effect",
+      "DefaultOngoing": "Ongoing damage",
+      "RemoveTitle": "Remove round timer",
+      "RemoveContent": "Remove \"{label}\" from {name}?"
+    },
+    "RoundEnd": {
+      "Title": "End of round {round}",
+      "Ongoing": "Ongoing damage",
+      "OngoingLine": "<strong>{name}</strong> ({label}): {damage} damage",
+      "ApplyDamage": "Apply ongoing damage",
+      "Expired": "Expired",
+      "ExpiredLine": "{label} on <strong>{name}</strong>",
+      "Recharge": "Must recharge next round",
+      "RechargeLine": "<strong>{name}</strong>: {count} action(s)",
+      "Charging": "Charging",
+      "ChargingLine": "<strong>{name}</strong>: {move}",
+      "Shields": "Shield streak",
+      "ShieldLine": "<strong>{name}</strong>: next Shield Move with Low Accuracy {penalty}",
+      "SwitchHint": "Pokémon can now be switched safely."
+    },
+    "Mode": {
+      "official": "Official battle",
+      "wild": "Wild battle",
+      "officialTooltip": "Official battle: trainers stay in the Trainer Area, commands cost no action, at most 2 Pokémon per trainer.",
+      "wildTooltip": "Wild/unofficial battle: trainers can enter the fray – then every command to a Pokémon costs a trainer action.",
+      "Toggle": "Click to switch"
+    },
+    "Trainer": {
+      "AreaTooltip": "Trainer Area: commands cost no action, the trainer acts during its Pokémon's turns (e.g. items). Commands {count} Pokémon.",
+      "FrayTooltip": "In the fray: every command to a Pokémon costs the trainer an action. Commands {count} Pokémon.",
+      "ToggleHint": "Click: Trainer Area ↔ fray",
+      "OfficialAreaOnly": "In official battles trainers stay in the Trainer Area.",
+      "CommandCosts": "Trainer: {trainer} (in the fray – every command costs an action)",
+      "CommandFree": "Trainer: {trainer} (Trainer Area – commands are free)",
+      "NoTrainer": "No trainer assigned (wild Pokémon)",
+      "CommandNote": "Command costs {trainer} 1 action ({remaining} left)",
+      "CommandNoneLeft": "{trainer} has no action left for commands – the Pokémon acts on its own",
+      "NoCommandLeft": "{trainer} has no action left for a command – {pokemon} acts on its own (p. 64).",
+      "CommandNoPermission": "Could not deduct {trainer}'s command action (no permission) – please do it by hand.",
+      "CommandThree": "<strong>{name}</strong> commands {count} Pokémon: each must roll Insight and score {count} successes or it won't act as commanded (costs no action).",
+      "OfficialTooMany": "Official battles allow at most 2 Pokémon per trainer ({name}).",
+      "LinkTitle": "Trainer of {name}",
+      "LinkLabel": "Commanded by",
+      "LinkAuto": "Automatic (Pokémon Assets / team / player character)",
+      "LinkNone": "None (wild Pokémon)",
+      "LinkSave": "Save",
+      "Section": "Trainers",
+      "ChipActions": "{remaining}/{max} actions",
+      "ChipArea": "Trainer Area",
+      "ChipFray": "In the fray",
+      "ChipMany": "commands {count} Pokémon (Insight roll)"
+    },
+    "EndPhase": {
+      "Title": "Trainer phase before the end of round {round}",
+      "Short": "Trainer phase before the end of the round",
+      "Switch": "Pokémon can be switched now for free (the safest moment).",
+      "Initiative": "Switched-in Pokémon roll initiative at the start of the next round.",
+      "Fray": "Trainers can enter the fray or retreat to the Trainer Area.",
+      "Actions": "Other trainer actions (e.g. items) cost an action as usual.",
+      "PanelHint": "Switch for free, change position, use trainer actions – then \"End trainer turn\".",
+      "Finish": "End phase",
+      "FinishTitle": "End the trainer phase of round {round}?",
+      "AllReady": "All trainers had their turn.",
+      "SwitchedInMidRound": "{name} was switched in during the round and can only act next round.",
+      "TrainerTurn": "Trainer turn",
+      "EndTrainerTurn": "End trainer turn",
+      "FinishTooltip": "End the trainer phase right away and start the next round",
+      "YourTurn": "Trainer phase: {name} is up!",
+      "Order": "Trainers take their turn one after another – in the initiative order of their fastest Pokémon.",
+      "Compact": "Trainer phase",
+      "EndShort": "End turn"
+    },
+    "MoveBar": {
+      "Power": "Power",
+      "Accuracy": "Accuracy: {dice} dice",
+      "Reaction": "Reaction {n}",
+      "Used": "Already used this round",
+      "Disabled": "Disabled",
+      "DisabledWarn": "{move} is disabled.",
+      "Category": {
+        "physical": "Physical",
+        "special": "Special",
+        "support": "Support"
+      }
+    },
+    "Report": {
+      "Title": "Battle report",
+      "Folder": "Battle Reports",
+      "Rounds": "{n} round(s)",
+      "Summary": "{attacks} attacks, {damage} damage",
+      "Highlights": "Highlights",
+      "KOs": "Fainted",
+      "Pokemon": "Pokémon",
+      "Trainers": "Trainers",
+      "OpenJournal": "Open the detailed report",
+      "KoLine": "<strong>{name}</strong> in round {round}",
+      "KoLineBy": "<strong>{name}</strong> in round {round} (by {by})",
+      "KoRound": "Round {round}",
+      "TrainerActions": "{n} action(s) spent",
+      "Note": "Damage taken is exact. Damage dealt is attributed to the attacker that rolled damage shortly before. Damage at the end of the round (e.g. burn) does not count as dealt. Clash/Evade = attempts.",
+      "Highlight": {
+        "MostDamage": "Most damage: <strong>{name}</strong> ({value})",
+        "BiggestHit": "Biggest hit: <strong>{name}</strong> with {move} against {target} ({value})",
+        "MostKOs": "Most KOs: <strong>{name}</strong> ({value})",
+        "Toughest": "Toughest: <strong>{name}</strong> ({value} damage taken)",
+        "BestAccuracy": "Most accurate: <strong>{name}</strong> ({value} % hits)",
+        "MostReactions": "Most Clash/Evade: <strong>{name}</strong> ({value})"
+      },
+      "Col": {
+        "Pokemon": "Pokémon",
+        "Attacks": "Attacks (hit/miss)",
+        "Crits": "Crits",
+        "Dealt": "Dealt",
+        "Taken": "Taken",
+        "ClashEvade": "Clash/Evade",
+        "Statuses": "Conditions suffered",
+        "KO": "KO",
+        "Moves": "Most used moves"
+      }
+    },
+    "MoveMenu": {
+      "Collapse": "Collapse",
+      "Expand": "Show moves",
+      "NoMoves": "No learned moves.",
+      "AccuracyTip": "Accuracy {dice} dice",
+      "DamageTip": "Damage {dice} dice (attribute + power {power}, before defense)",
+      "DragHint": "Drag to move · double-click: back to the default position",
+      "NoManeuvers": "No maneuvers (see \"Repair maneuvers\").",
+      "Ability": "Ability",
+      "Tab": {
+        "moves": "Moves",
+        "maneuvers": "Maneuvers",
+        "items": "Items"
+      },
+      "Pain": "Pain −{n}",
+      "PainTooltip": "Pain penalty: {n} dice fewer on rolls (except Vitality and Will)",
+      "NoItems": "No held item and no medicine, berries or battle items in the bag.",
+      "Source": {
+        "held": "held",
+        "own": "carried by {name}",
+        "bag": "{name}'s bag"
+      },
+      "Pocket": {
+        "medicine": "Medicine",
+        "berry": "Berry",
+        "battle": "Battle item",
+        "heldItem": "Held item",
+        "item": "Item"
+      },
+      "ItemHint": "Click: use it like on the sheet. Giving medicine costs the trainer an action (Clever + Medicine).",
+      "Held": "Held",
+      "TargetNone": "no target marked",
+      "TargetTooMany": "{n} targets marked, the move only hits one",
+      "WillTooltip": "Will: {value} of {max}",
+      "TargetOverMax": "{n} targets marked, your rank allows max. {max}"
+    },
+    "Maneuvers": {
+      "Title": "Repair maneuvers",
+      "GMOnly": "Only the GM can do this.",
+      "NoReference": "Could not load the system's maneuver list.",
+      "AllGood": "All Pokémon and trainers have their standard maneuvers set up correctly.",
+      "Intro": "{count} Pokémon/trainers need a fix:",
+      "OptFlag": "Mark existing maneuvers as maneuvers",
+      "OptAdd": "Add missing standard maneuvers",
+      "ColActor": "Pokémon / trainer",
+      "ColFlag": "Mark",
+      "ColAdd": "Add",
+      "Hint": "The system's 11 standard maneuvers are recognised by ID, English name or original name (before translation). Hover the number to see them. Added maneuvers have English names.",
+      "Apply": "Apply",
+      "Cancel": "Cancel",
+      "Done": "{flagged} maneuver(s) marked, {added} added."
+    },
+    "Status": {
+      "Title": "Turn start: {name}",
+      "Roll": "Roll ({dice})",
+      "Rolled": "rolled",
+      "AlreadyRolled": "This roll was already made this turn.",
+      "CountsAsAction": "counts as an action",
+      "Optional": "optional",
+      "NothingLeft": "No conditions left.",
+      "sleep": {
+        "Name": "Sleep",
+        "Label": "<strong>Sleep</strong>: Insight, successes add up to {needed} (so far {total}). No actions until then.",
+        "Woke": "wakes up ({total} successes)! Acts from its next turn on.",
+        "Still": "keeps sleeping ({total}/{needed} successes)."
+      },
+      "confusion": {
+        "Name": "Confusion",
+        "Label": "<strong>Confusion</strong>: Insight − {removed} success(es) (rank), {needed}+ acts normally this round.",
+        "Ok": "acts normally this round ({net} successes after −{removed}).",
+        "Fail": "stays confused this round ({net} successes after −{removed}): successes are removed, a failed action deals 1 damage."
+      },
+      "love": {
+        "Name": "In love",
+        "Label": "<strong>In love</strong>: Loyalty/Insight (higher), {needed}+ successes attack the beloved normally.",
+        "Ok": "pulls itself together ({n} successes) and attacks normally this turn.",
+        "Fail": "holds back ({n} successes): half damage, no added effects, no crit bonus against the beloved and its allies."
+      },
+      "burn": {
+        "Name": "Put out the burn",
+        "Label": "<strong>Burn</strong>: Dexterity + Athletic, successes add up to {needed} (so far {total}).",
+        "Out": "Fire's out ({total} successes)!",
+        "Still": "keeps burning ({total}/{needed} successes)."
+      },
+      "frozen": {
+        "Name": "Frozen",
+        "Label": "<strong>Frozen</strong>: cannot act. Ice block 5 HP, Def/Sp.Def 2, weak to Fighting, Fire, Rock, Steel (breaks at once). Before the end of the round it or an ally may attack it.",
+        "Button": "Ice block broken",
+        "Thawed": "<strong>{name}</strong> is free from the ice!"
+      },
+      "command": {
+        "Name": "Command",
+        "Label": "<strong>Command</strong>: the trainer commands {needed} Pokémon – Insight, {needed} successes needed. Doesn't cost an action.",
+        "Ok": "understands the command ({n}/{needed} successes).",
+        "Fail": "doesn't understand the command ({n}/{needed} successes): holds its action, acts by its nature, runs away or gets confused – GM decides."
+      }
+    },
+    "Undo": {
+      "Button": "Undo damage",
+      "Tooltip": "Gives back: {list}",
+      "Done": "Damage undone ({name})",
+      "Failed": "Undo failed – see the console for details."
+    },
+    "Cleanup": {
+      "Title": "Combat end – clean up",
+      "Intro": "Things that only last for the battle can be removed now:",
+      "Hint": "Burn, Poison, Paralysis, Sleep, Frozen and Fainted stay. According to the rulebook, In Love lasts up to 24 hours out of battle.",
+      "Apply": "Clean up",
+      "Skip": "Remove nothing",
+      "Stats": "Stat buffs/debuffs & accuracy",
+      "Cond": {
+        "flinch": "Flinch",
+        "confused": "Confusion",
+        "disabled": "Disabled",
+        "recharge": "Recharge",
+        "infatuated": "In Love"
+      }
+    },
+    "Assistant": {
+      "Title": "Start combat",
+      "Mode": "Type of battle",
+      "NpcInit": "NPC initiative",
+      "RollNpc": "Roll for {n} NPC(s) without initiative",
+      "PcInit": "Players still without initiative ({n})",
+      "NoTrainer": "Player Pokémon without trainer ({n})",
+      "NoTrainerHint": "Link them via Pokémon Assets (biography), the macro or in combat via the trainer icon.",
+      "Maneuvers": "Maneuvers",
+      "FixManeuvers": "Repair missing/wrongly marked maneuvers for {n} combatant(s)",
+      "Start": "Start combat",
+      "Cancel": "Cancel",
+      "Reset": "Actions & moves",
+      "ResetLabel": "Reset actions, Clash/Evade and used moves for all {n} combatants (and trainers)"
+    },
+    "Carousel": {
+      "RollInit": "Roll initiative",
+      "Prepare": "Initiative",
+      "Rolled": "{n}/{max} rolled",
+      "Start": "Start combat"
+    },
+    "React": {
+      "Title": "{attacker} attacks {target}!",
+      "Clash": "Clash",
+      "Evade": "Evade",
+      "ClashTip": "Push back with a move (system dialog)",
+      "ClashUsed": "Clash already used this round",
+      "EvadeTip": "Evade with {n} dice",
+      "EvadeUsed": "Evade already used this round",
+      "Priority": "Reaction {n}",
+      "Shield": "Shield move",
+      "SuccTip": "The attack's successes – you need to match them",
+      "Ignore": "Don't react",
+      "NoActions": "no actions left",
+      "ReactionUsed": "reaction already used this turn",
+      "Flinched": "flinched",
+      "CannotAct": "can't act",
+      "NoToken": "The token isn't on the current scene.",
+      "NoButton": "The chat button wasn't found – please click it in the chat.",
+      "Attack": "Attack"
+    }
+  },
+  "PW": {
+    "Settings": {
+      "AllowAuto": {
+        "Name": "Allow automatic success",
+        "Hint": "Before accuracy, clash and evade rolls, 1 Will can be spent for an automatic success (rulebook: not on damage rolls)."
+      },
+      "AllowReroll": {
+        "Name": "Allow rerolls",
+        "Hint": "After the roll, failed dice (1–3) can be rerolled – 1 Will per die."
+      },
+      "TrainerWill": {
+        "Name": "Trainer may pay Will",
+        "Hint": "Optional, not in the rulebook: the Pokémon's trainer may also pay Will for its rolls (split freely between Pokémon and trainer)."
+      },
+      "LockMode": {
+        "Name": "Lock rerolls after …",
+        "Hint": "When is a reroll no longer possible?",
+        "Actor": "… a newer roll by the same Pokémon/trainer",
+        "Any": "… any newer roll in chat",
+        "None": "… never (only once per roll/attack)"
+      }
+    },
+    "Legend": "Will",
+    "AutoLabel": "Automatic success (1 Will)",
+    "AutoNone": "— don't use —",
+    "AutoHint": "Added as +1 to the success modifier. No other Will action is possible for this action afterwards.",
+    "AttackUsed": "Will was already spent on this attack (accuracy OR damage).",
+    "NoWillSource": "No Will source with Will left.",
+    "RolePokemon": "Pokémon",
+    "RoleTrainer": "Trainer",
+    "RoleGuess": "Trainer in scene",
+    "RerollButton": "Will: reroll failed dice",
+    "SelectHint": "Click the failed dice you want to reroll.",
+    "SelectAll": "All failures",
+    "Confirm": "Reroll {n} (max. {max})",
+    "Cancel": "Cancel",
+    "ChooseTitle": "Spend Will",
+    "NoSelection": "Select at least one failed die first.",
+    "TagAuto": "{name}'s Will: automatic success",
+    "TagReroll": "Will ({sources}): {count} dice rerolled in {rounds} round(s) (+{gained} success/es)",
+    "Locked": "Reroll no longer possible – something newer has been rolled.",
+    "Applied": "Reroll no longer possible – damage was already applied.",
+    "Used": "Will was already spent on this roll.",
+    "NotEnoughWill": "{name} has no Will left.",
+    "NoPermission": "Only the message author or the GM can spend Will here.",
+    "LeechNote": "Note: leech healing was not recalculated by the reroll.",
+    "Error": "Will reroll failed: {msg}",
+    "Chat": {
+      "Crit": "A critical hit! ",
+      "HoldBack": "They're holding back! ",
+      "Took": "{name} took {damage} damage!",
+      "NoDamage": "{name} didn't take any damage.",
+      "Deals": "The attack deals {damage} damage!",
+      "ApplyDamage": "Apply Damage",
+      "Recoil": "Roll Recoil Damage",
+      "Clash": "Clash",
+      "Evade": "Evade",
+      "Eff1": "It's super effective! (+1)",
+      "Eff2": "It's super effective! (+2)",
+      "Eff3": "It's super effective! (+3)",
+      "EffM1": "It's not very effective... (-1)",
+      "EffM2": "It's not very effective... (-2)",
+      "EffM3": "It's not very effective... (-3)",
+      "Immune": "It doesn't affect the target..."
+    },
+    "SplitHint": "Each rerolled die costs 1 Will. Split {n} Will between Pokémon and/or trainer:",
+    "SplitSum": "Assigned: {sum} of {n}",
+    "SpendButton": "Spend Will & roll",
+    "TooMany": "Not enough Will for more dice (max. {max}).",
+    "NotEnoughTotal": "Not enough Will: {needed} needed, {available} available.",
+    "External": "Reroll not possible – this damage was calculated by pokerole-field (weather/field effects)."
+  },
+  "PRVS": {
+    "Control": "VS screen",
+    "Config": {
+      "Title": "VS screen",
+      "SideA": "Top (opponent)",
+      "SideB": "Bottom (challenger)",
+      "None": "– none –",
+      "DropHint": "Drop an actor here",
+      "Name": "Displayed name",
+      "NamePlaceholder": "Taken from the trainer names",
+      "Subtitle": "Title",
+      "SubtitlePlaceholder": "e.g. Gym Leader",
+      "Color": "Color",
+      "Party": "Team display",
+      "PartyHint": "Dots for team size, 0 hides them",
+      "ImageSource": "Image",
+      "Portrait": "Portrait",
+      "Token": "Token",
+      "Mirror": "Mirror images",
+      "Swap": "Swap sides",
+      "Duration": "Display time (sec.)",
+      "Sound": "Music / sound",
+      "SoundPlaceholder": "optional, path to an audio file",
+      "Browse": "Browse",
+      "Volume": "Volume",
+      "Presets": "Presets",
+      "PresetNew": "Name for a new preset",
+      "PresetSave": "Save",
+      "PresetLoad": "Load",
+      "PresetDelete": "Delete",
+      "Preview": "Preview for me only",
+      "Play": "Show to everyone",
+      "Stop": "Stop for everyone",
+      "Members": "Participants",
+      "Add": "Add participant",
+      "Remove": "Remove",
+      "MaxMembers": "At most {max} per side"
+    },
+    "Notify": {
+      "Empty": "Pick a trainer or a Pokémon on at least one side.",
+      "PresetSaved": "Preset \"{name}\" saved.",
+      "PresetMissing": "No preset named \"{name}\" found.",
+      "PresetNameMissing": "Give the preset a name first.",
+      "NotActor": "Only actors can be dropped here.",
+      "GMOnly": "Only the GM can show the VS screen to everyone."
+    }
+  },
+  "MERGE": {
+    "Intro": "{title} replaces these modules that are still active:",
+    "Question": "Turn them off and reload now? Saved data and settings are carried over automatically afterwards. The old data is kept.",
+    "StillActive": "{title}: the old single modules are still active – effects apply twice. Please turn them off in Manage Modules.",
+    "PlayerWarn": "{title}: the GM still has to turn off the old single modules.",
+    "Migrated": "{title}: data carried over ({docs} documents, {settings} settings).",
+    "Failed": "{title}: carrying over the data failed – details in the console (F12). The old data is unchanged."
+  }
+}

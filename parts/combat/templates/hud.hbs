@@ -1,0 +1,48 @@
+<div class="pkc-body">
+  {{#if hasCombat}}
+  <header class="pkc-header">
+    <div class="pkc-round">
+      <span class="pkc-round-label">{{localize "PKCOMBAT.HUD.Round"}}</span>
+      <span class="pkc-round-num">{{round}}</span>
+    </div>
+    <div class="pkc-pass" data-tooltip="{{localize "PKCOMBAT.HUD.PassTooltip"}}">
+      <span class="pkc-round-label">{{localize "PKCOMBAT.HUD.Pass"}}</span>
+      <span class="pkc-pass-num">{{pass}}</span>
+    </div>
+    {{#if isGM}}
+    <div class="pkc-gm-controls">
+      <button type="button" data-action="prevTurn" data-tooltip="{{localize "PKCOMBAT.HUD.PrevTurn"}}"><i class="fa-solid fa-backward-step"></i></button>
+      <button type="button" data-action="endRound" data-tooltip="{{localize "PKCOMBAT.HUD.EndRound"}}"><i class="fa-solid fa-flag-checkered"></i></button>
+    </div>
+    {{/if}}
+  </header>
+
+  {{> "modules/pokerole-combat-flow/parts/combat/templates/current.hbs"}}
+
+  <ol class="pkc-list">
+    {{#each rows}}
+    <li class="pkc-row {{disposition}} {{#if isCurrent}}current{{/if}} {{#if passed}}passed{{/if}} {{#if exhausted}}exhausted{{/if}} {{#if defeated}}defeated{{/if}} {{#if hidden}}hidden{{/if}}" data-combatant-id="{{id}}">
+      <img src="{{img}}" alt="" data-action="focus">
+      <span class="pkc-row-name" data-action="focus">{{name}}</span>
+      <span class="pkc-pips">{{#each pips}}<span class="pkc-pip {{#if used}}used{{/if}}"></span>{{/each}}</span>
+      {{#if canEdit}}
+      <button type="button" class="pkc-reaction {{reaction}}" data-action="toggleReaction" data-tooltip="{{reactionTooltip}}"><i class="fa-solid fa-bolt"></i></button>
+      {{else}}
+      <span class="pkc-reaction {{reaction}}" data-tooltip="{{reactionTooltip}}"><i class="fa-solid fa-bolt"></i></span>
+      {{/if}}
+      {{> "modules/pokerole-combat-flow/parts/combat/templates/badges.hbs" badges=badges}}
+      {{#if canAddTimer}}<button type="button" class="pkc-badge pkc-add-timer" data-action="addTimer" data-tooltip="{{localize "PKCOMBAT.Timer.AddTooltip"}}"><i class="fa-solid fa-stopwatch"></i><i class="fa-solid fa-plus pkc-plus"></i></button>{{/if}}
+      {{#if canToggle}}
+      <button type="button" class="pkc-pass-toggle {{#if passed}}active{{/if}}" data-action="togglePass" data-tooltip="{{localize "PKCOMBAT.HUD.PassRoundTooltip"}}"><i class="fa-solid fa-hand"></i></button>
+      {{else}}
+      <span class="pkc-pass-toggle placeholder">{{#if passed}}<i class="fa-solid fa-hand"></i>{{/if}}</span>
+      {{/if}}
+    </li>
+    {{/each}}
+  </ol>
+
+  {{> "modules/pokerole-combat-flow/parts/combat/templates/legend.hbs"}}
+  {{else}}
+  <p class="pkc-empty">{{#if notStarted}}{{localize "PKCOMBAT.HUD.NotStarted"}}{{else}}{{localize "PKCOMBAT.HUD.NoCombat"}}{{/if}}</p>
+  {{/if}}
+</div>

@@ -1,0 +1,60 @@
+.pw-tag {
+  margin: 2px 0 4px;
+  padding: 2px 6px;
+  border-left: 3px solid #e07a1f;
+  background: rgba(224, 122, 31, 0.12);
+  border-radius: 3px;
+  font-size: var(--font-size-12, 12px);
+}
+.pw-tag i { color: #e07a1f; margin-right: 3px; }
+
+.pw-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.pw-bar button {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.6;
+  font-size: var(--font-size-12, 12px);
+  border-color: #e07a1f;
+}
+.pw-bar button i { color: #e07a1f; }
+.pw-bar .pw-hint {
+  flex-basis: 100%;
+  font-size: 11px;
+  opacity: 0.75;
+  font-style: italic;
+}
+
+.pw-selecting .dice-tooltip { display: block !important; }
+.dice-rolls li.pw-selectable {
+  cursor: pointer;
+  outline: 1px dashed #e07a1f;
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+.dice-rolls li.pw-selected {
+  outline: 2px solid #ff7a00;
+  box-shadow: 0 0 6px #ff7a00;
+}
+
+.dice-rolls li.pw-old {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+.dice-rolls li.pw-new {
+  box-shadow: 0 0 0 2px #e07a1f inset;
+  border-radius: 4px;
+}
+
+fieldset.pw-will {
+  border: 1px solid #e07a1f;
+  border-radius: 4px;
+  margin: 6px 0;
+  padding: 4px 8px;
+}
+fieldset.pw-will legend { color: #e07a1f; font-weight: bold; }
+fieldset.pw-will .pw-hint { font-size: 11px; opacity: 0.75; margin: 2px 0; }

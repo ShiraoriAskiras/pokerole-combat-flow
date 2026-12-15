@@ -1,0 +1,130 @@
+<div class="pkc-mode-line">
+  {{#if mode}}
+  {{#if mode.canToggle}}
+  <button type="button" class="pkc-mode {{mode.key}}" data-action="toggleMode" data-tooltip="{{mode.tooltip}}"><i class="{{mode.icon}}"></i> {{mode.label}}</button>
+  {{else}}
+  <span class="pkc-mode {{mode.key}}" data-tooltip="{{mode.tooltip}}"><i class="{{mode.icon}}"></i> {{mode.label}}</span>
+  {{/if}}
+  {{/if}}
+  {{#unless endPhase}}{{#if nextName}}
+  <span class="pkc-upnext" data-tooltip="{{localize "PKCOMBAT.HUD.UpNext"}}"><i class="fa-solid fa-angles-right"></i> {{nextName}}</span>
+  {{/if}}{{/unless}}
+</div>
+{{#if endPhase}}
+<div class="pkc-endphase">
+  <div class="pkc-endphase-title"><i class="fa-solid fa-right-left"></i> {{localize "PKCOMBAT.EndPhase.Short"}} <span class="pkc-endphase-count">{{endPhase.position}}/{{endPhase.total}}</span></div>
+  {{#if endPhase.current}}
+  <div class="pkc-current pkc-phase-current">
+    <img class="pkc-current-img" src="{{endPhase.current.img}}" alt="">
+    <div class="pkc-current-info">
+      <div class="pkc-current-label">{{localize "PKCOMBAT.EndPhase.TrainerTurn"}}</div>
+      <div class="pkc-current-name">{{endPhase.current.name}}</div>
+      <div class="pkc-pips big">
+        {{#each endPhase.current.pips}}<span class="pkc-pip {{#if used}}used{{/if}}"></span>{{/each}}
+        <span class="pkc-pips-text">{{endPhase.current.remaining}}/{{endPhase.current.max}}</span>
+      </div>
+    </div>
+  </div>
+  {{/if}}
+  <div class="pkc-endphase-hint">{{localize "PKCOMBAT.EndPhase.PanelHint"}}</div>
+  <div class="pkc-buttons">
+    {{#if endPhase.current.canEnd}}
+    <button type="button" data-action="endTrainerTurn"><i class="fa-solid fa-forward"></i> {{localize "PKCOMBAT.EndPhase.EndTrainerTurn"}}</button>
+    {{/if}}
+    {{#if endPhase.isGM}}
+    <button type="button" data-action="finishPhase" data-tooltip="{{localize "PKCOMBAT.EndPhase.FinishTooltip"}}"><i class="fa-solid fa-flag-checkered"></i> {{localize "PKCOMBAT.EndPhase.Finish"}}</button>
+    {{/if}}
+  </div>
+  {{#if endPhase.nextName}}
+  <div class="pkc-upnext">{{localize "PKCOMBAT.HUD.UpNext"}}: <strong>{{endPhase.nextName}}</strong></div>
+  {{/if}}
+</div>
+{{else}}
+{{#if current}}
+<div class="pkc-current" data-combatant-id="{{current.id}}">
+  <div class="pkc-current-actions">
+    {{#if current.canEnd}}
+    <button type="button" data-action="endTurn" data-tooltip="{{localize "PKCOMBAT.HUD.EndTurn"}}"><i class="fa-solid fa-forward"></i></button>
+    {{/if}}
+    {{#if current.canPass}}
+    <button type="button" data-action="pass" data-tooltip="{{localize "PKCOMBAT.HUD.PassRound"}} – {{localize "PKCOMBAT.HUD.PassRoundTooltip"}}"><i class="fa-solid fa-hand"></i></button>
+    {{/if}}
+  </div>
+  <img class="pkc-current-img" src="{{current.img}}" alt="" data-action="focus">
+  <div class="pkc-current-info">
+    <div class="pkc-current-label">{{localize "PKCOMBAT.HUD.Turn"}}</div>
+    <div class="pkc-current-name">{{current.name}}</div>
+    <div class="pkc-pips big">
+      {{#each current.pips}}<span class="pkc-pip {{#if used}}used{{/if}}"></span>{{/each}}
+      <span class="pkc-pips-text">{{current.remaining}}/{{current.max}}</span>
+      <button type="button" class="pkc-reaction {{current.reaction}}" data-action="toggleReaction" data-tooltip="{{current.reactionTooltip}}"><i class="fa-solid fa-bolt"></i></button>
+      {{> "modules/pokerole-combat-flow/parts/combat/templates/badges.hbs" badges=current.badges}}
+      {{#if current.canAddTimer}}<button type="button" class="pkc-badge pkc-add-timer" data-action="addTimer" data-tooltip="{{localize "PKCOMBAT.Timer.AddTooltip"}}"><i class="fa-solid fa-stopwatch"></i><i class="fa-solid fa-plus pkc-plus"></i></button>{{/if}}
+    </div>
+    {{#if current.exhausted}}
+    <div class="pkc-next exhausted">{{localize "PKCOMBAT.HUD.NoActions"}}</div>
+    {{else}}
+    <div class="pkc-next" data-tooltip="{{localize "PKCOMBAT.HUD.NextTooltip"}}">
+      {{localize "PKCOMBAT.HUD.NextAction"}}: <strong>{{current.nextSuccesses}}</strong> {{localize "PKCOMBAT.HUD.Successes"}} · {{current.nextLabel}}
+    </div>
+    {{/if}}
+    {{#if current.unleash}}
+    <div class="pkc-unleash"><i class="fa-solid fa-hourglass-end"></i> {{localize "PKCOMBAT.Charge.UnleashShort"}}: <strong>{{current.unleash}}</strong></div>
+    {{/if}}
+    {{#if current.shieldPenalty}}
+    <div class="pkc-shield-note"><i class="fa-solid fa-shield-halved"></i> {{localize "PKCOMBAT.Shield.Next"}}: {{localize "PKCOMBAT.Shield.LowAcc"}} {{current.shieldPenalty}}</div>
+    {{/if}}
+    {{#if current.commandNote}}
+    <div class="pkc-command-note"><i class="fa-solid fa-bullhorn"></i> {{current.commandNote}}</div>
+    {{/if}}
+    {{#if current.turnActions}}
+    <div class="pkc-turn-actions">{{localize "PKCOMBAT.HUD.ActionsThisTurn"}}: {{current.turnActions}}</div>
+    {{/if}}
+  </div>
+</div>
+{{/if}}
+{{/if}}
+{{#if trainers.length}}
+<div class="pkc-trainers {{#if trainerCompact}}compact{{/if}}">
+  <button type="button" class="pkc-trainers-head" data-action="toggleTrainers">
+    <i class="fa-solid {{#if trainersCollapsed}}fa-chevron-right{{else}}fa-chevron-down{{/if}}"></i>
+    {{localize "PKCOMBAT.Trainer.Section"}} ({{trainers.length}})
+  </button>
+  {{#unless trainersCollapsed}}
+  {{#if trainerCompact}}
+  <div class="pkc-tchips">
+    {{#each trainers}}
+    <div class="pkc-tchip {{position}} {{#if commanding}}commanding{{/if}} {{#if phaseCurrent}}phase-current{{/if}} {{#if phaseDone}}phase-done{{/if}} {{#if canToggle}}clickable{{/if}}"
+         data-trainer-uuid="{{uuid}}" data-tooltip="{{chipTooltip}}" {{#if canToggle}}data-action="togglePosition"{{/if}}>
+      <div class="pkc-tchip-img">
+        <img src="{{img}}" alt="">
+        {{#if fray}}<span class="pkc-tchip-badge fray"><i class="fa-solid fa-person-running"></i></span>{{/if}}
+        {{#if phaseDone}}<span class="pkc-tchip-badge done"><i class="fa-solid fa-check"></i></span>{{/if}}
+        {{#if tooMany}}<span class="pkc-tchip-badge many">{{#if pokemon}}!{{/if}}</span>{{/if}}
+      </div>
+      <span class="pkc-tchip-pips">{{#each pips}}<span class="pkc-pip {{#if used}}used{{/if}}"></span>{{/each}}</span>
+    </div>
+    {{/each}}
+  </div>
+  {{else}}
+  {{#each trainers}}
+  <div class="pkc-trainer {{#if phaseCurrent}}phase-current{{/if}} {{#if phaseDone}}phase-done{{/if}}" data-trainer-uuid="{{uuid}}">
+    <img src="{{img}}" alt="">
+    <div class="pkc-trainer-info">
+      <div class="pkc-trainer-name">{{name}}{{#if pokemon}} <span class="pkc-trainer-mons{{#if tooMany}} many{{/if}}">({{pokemon}})</span>{{/if}}</div>
+      <span class="pkc-pips">{{#each pips}}<span class="pkc-pip {{#if used}}used{{/if}}"></span>{{/each}}</span>
+    </div>
+    {{#if phase}}
+    <span class="pkc-phase-status {{phaseStatus}}">{{#if phaseDone}}<i class="fa-solid fa-circle-check"></i>{{else}}{{#if phaseCurrent}}<i class="fa-solid fa-play"></i>{{else}}<i class="fa-regular fa-clock"></i>{{/if}}{{/if}}</span>
+    {{/if}}
+    {{#if canToggle}}
+    <button type="button" class="pkc-badge pkc-position {{position}}" data-action="togglePosition" data-tooltip="{{positionTooltip}}"><i class="{{positionIcon}}"></i></button>
+    {{else}}
+    <span class="pkc-badge pkc-position {{position}}" data-tooltip="{{positionTooltip}}"><i class="{{positionIcon}}"></i></span>
+    {{/if}}
+  </div>
+  {{/each}}
+  {{/if}}
+  {{/unless}}
+</div>
+{{/if}}

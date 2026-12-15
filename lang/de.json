@@ -1,0 +1,721 @@
+{
+  "PKCOMBAT": {
+    "HUD": {
+      "Title": "Kampfablauf",
+      "Toggle": "Battle Flow als eigenes Fenster öffnen/schließen",
+      "Round": "Runde",
+      "Pass": "Durchgang",
+      "PassTooltip": "Ein Durchgang ist ein kompletter Umlauf durch die Initiative. Eine Runde besteht aus mehreren Durchgängen, bis niemand mehr Aktionen hat oder ein ganzer Durchgang ohne Aktion vergeht.",
+      "Turn": "Am Zug",
+      "NextAction": "Nächste Aktion",
+      "Successes": "Erfolge",
+      "NextTooltip": "Benötigte Erfolge nach der Tabelle für Mehrfachaktionen (1. Aktion 1 Erfolg, 2. Aktion 2 Erfolge …)",
+      "NoActions": "Keine Aktionen mehr in dieser Runde",
+      "ActionsThisTurn": "Aktionen in diesem Zug",
+      "EndTurn": "Zug beenden",
+      "PassRound": "Fertig für diese Runde",
+      "PassRoundTooltip": "Keine Züge mehr in dieser Runde nehmen (wird in der Reihenfolge übersprungen). Übrige Aktionen bleiben für Reaktionen erhalten. Nicht zu verwechseln mit „Zug beenden“.",
+      "UpNext": "Als Nächstes",
+      "PrevTurn": "Vorheriger Zug",
+      "EndRound": "Runde beenden und nächste Runde starten",
+      "NoCombat": "Kein aktiver Kampf.",
+      "NotStarted": "Der Kampf hat noch nicht begonnen.",
+      "LegendFree": "Aktion frei",
+      "LegendUsed": "Aktion verbraucht",
+      "LegendReaction": "Reaktion bereit",
+      "LegendPassed": "Fertig für die Runde",
+      "Reaction": {
+        "ready": "Reaktion in diesem Zug verfügbar (auch im eigenen Zug – nur nicht auf die eigene Aktion)",
+        "used": "Hat in diesem Zug bereits reagiert",
+        "none": "Keine Reaktion möglich (keine Aktionen übrig)",
+        "click": "Klicken zum Umschalten"
+      },
+      "LegendRecharge": "Muss aufladen"
+    },
+    "Tracker": {
+      "ActionsTooltip": "{remaining} von {max} Aktionen übrig",
+      "ClashReady": "Clash in dieser Runde noch möglich",
+      "ClashUsed": "Clash in dieser Runde schon genutzt",
+      "EvadeReady": "Evade in dieser Runde noch möglich",
+      "EvadeUsed": "Evade in dieser Runde schon genutzt"
+    },
+    "Difficulty": {
+      "Troublesome": "Lästig",
+      "Challenging": "Herausfordernd",
+      "Hard": "Schwer",
+      "VeryHard": "Sehr schwer",
+      "AlmostImpossible": "Fast unmöglich"
+    },
+    "Reason": {
+      "exhausted": "Niemand kann in dieser Runde noch einen Zug nehmen (keine Aktionen übrig oder fertig gemeldet).",
+      "idle": "Ein ganzer Durchgang ist vergangen, ohne dass jemand eine Aktion genutzt hat.",
+      "manual": "Die Spielleitung hat die Runde beendet.",
+      "trainers": "Alle Trainer hatten ihren Zug vor Rundenende."
+    },
+    "Dialog": {
+      "RoundEndTitle": "Runde {round} beendet?",
+      "RoundEndContent": "Runde {round} starten und alle Aktionen zurücksetzen?"
+    },
+    "Chat": {
+      "Speaker": "Kampf",
+      "RoundStarts": "Runde {round} beginnt",
+      "RoundHint": "Alle haben wieder 5 Aktionen.",
+      "CollapseHint": "Klicken zum Auf-/Zuklappen"
+    },
+    "Notify": {
+      "YourTurn": "{name} ist am Zug!",
+      "SecondReaction": "{name} hat in diesem Zug bereits reagiert – pro Zug ist nur eine Reaktion erlaubt."
+    },
+    "Keybind": {
+      "ToggleHud": "Kampf-HUD ein-/ausblenden",
+      "endTurn": "Zug beenden",
+      "toggleMoveMenu": "Attacken-Menü ein-/ausklappen",
+      "rollInitiative": "Initiative würfeln (ausgewählte Tokens)",
+      "panCurrent": "Zum aktiven Kämpfer schwenken"
+    },
+    "Settings": {
+      "smartTurns": {
+        "Name": "Intelligente Zugfolge",
+        "Hint": "Überspringt Kämpfer ohne Aktionen und Kämpfer, die gepasst haben, und zählt die Durchgänge innerhalb einer Runde. Ersetzt die Zugfolge des Systems."
+      },
+      "roundEndMode": {
+        "Name": "Automatisches Rundenende",
+        "Hint": "Was passieren soll, wenn die Runde nach den Regeln vorbei ist.",
+        "off": "Aus (Runde nur manuell beenden)",
+        "ask": "Spielleitung fragen",
+        "auto": "Automatisch nächste Runde starten"
+      },
+      "idleRoundEnd": {
+        "Name": "Runde endet nach einem Durchgang ohne Aktion",
+        "Hint": "Wenn ein kompletter Durchgang vergeht, in dem niemand eine Aktion nutzt, ist die Runde vorbei."
+      },
+      "reactionLimit": {
+        "Name": "Eine Reaktion pro Zug",
+        "Hint": "Aktionen außerhalb des eigenen Zuges zählen als Reaktion, ebenso Clash/Evade und im eigenen Zug eine weitere Aktion mit einer anderen Attacke (gleiche Attacke = Serienaktion). Der Blitz lässt sich von Hand umschalten. Warnen: Hinweis und Flüsternachricht an die Spielleitung. Sperren: eine zweite Reaktion während fremder Züge ist nicht möglich.",
+        "off": "Nur anzeigen",
+        "warn": "Warnen",
+        "block": "Sperren"
+      },
+      "allowPass": {
+        "Name": "„Fertig für diese Runde“ erlauben",
+        "Hint": "Kämpfer können sich für den Rest der Runde als fertig melden. Sie werden in der Zugfolge übersprungen, dürfen mit übrigen Aktionen aber noch reagieren."
+      },
+      "chatRoundCards": {
+        "Name": "Rundenbeginn im Chat",
+        "Hint": "Postet zu Beginn jeder Runde eine kurze Karte in den Chat (mit Grund für das Rundenende)."
+      },
+      "trackerEnhance": {
+        "Name": "Kampfliste erweitern",
+        "Hint": "Zeigt in jeder Zeile der Kampfliste eine aufgeräumte Statuszeile: Aktionen, Reaktion, Clash/Evade und „fertig“, dazu den Durchgang in der Kopfzeile."
+      },
+      "hudAutoOpen": {
+        "Name": "Battle Flow zusätzlich als Fenster öffnen",
+        "Hint": "Öffnet bei Kampfbeginn zusätzlich das eigene Battle-Flow-Fenster. Es lässt sich jederzeit mit Shift + K oder über den Knopf in der Kampfliste öffnen."
+      },
+      "turnNotify": {
+        "Name": "Hinweis, wenn ich am Zug bin",
+        "Hint": "Zeigt eine Meldung, wenn einer deiner Kämpfer am Zug ist."
+      },
+      "dockIcons": {
+        "Name": "Anzeige im Carousel Combat Tracker",
+        "Hint": "Zeigt Aktionen, Reaktion und „fertig“ als System-Icons auf den Porträts des Carousel Combat Trackers. Dort muss „Show System Icons“ auf „Resource“ oder „Both“ stehen."
+      },
+      "trackerPanel": {
+        "Name": "Battle Flow in der Kampfliste",
+        "Hint": "Zeigt oben in der Kampfliste, wer am Zug ist, die benötigten Erfolge der nächsten Aktion und die Knöpfe „Zug beenden“ und „Fertig für diese Runde“. Damit ist kein eigenes Fenster nötig."
+      },
+      "recharge": {
+        "Name": "Recharge automatisch",
+        "Hint": "Wird mit einer „Must Recharge“-Attacke Schaden gewürfelt (also getroffen), bekommt der Anwender den Zustand „Muss aufladen“ und verbraucht zu Beginn der nächsten Runde entsprechend viele Aktionen. Stapelt sich, bleibt beim Auswechseln erhalten und lässt sich im Bogen unter Status Conditions auch von Hand setzen."
+      },
+      "shieldMoves": {
+        "Name": "Schild-Attacken",
+        "Hint": "Nur eine Schild-Attacke pro Runde (Warnung). Schild-Attacken in aufeinanderfolgenden Runden bekommen automatisch Low Accuracy (im Genauigkeitswurf eingerechnet). Eine Runde ohne Schild setzt die Serie zurück."
+      },
+      "shieldProgression": {
+        "Name": "Low Accuracy bei Schild-Serie",
+        "Hint": "Das Regelbuch nennt 2, dann 4 und spricht von „exponentiell“.",
+        "double": "Verdoppeln (2, 4, 8, 16 …)",
+        "linear": "In Zweierschritten (2, 4, 6, 8 …)"
+      },
+      "chargeMoves": {
+        "Name": "Lade-Attacken",
+        "Hint": "Gelingt der Genauigkeitswurf einer Lade-Attacke, lädt der Anwender auf. Im nächsten eigenen Zug wird sie mit dem Schadenswurf entfesselt, was automatisch eine weitere Aktion kostet."
+      },
+      "timers": {
+        "Name": "Rundenzähler",
+        "Hint": "Die Spielleitung kann Kämpfern Rundenzähler geben (z. B. Feuerwirbel 4 Runden, optional mit Dauerschaden). Sie zählen am Rundenende herunter."
+      },
+      "roundEndSummary": {
+        "Name": "Rundenende-Checkliste",
+        "Hint": "Postet am Ende jeder Runde eine Chat-Karte mit Dauerschaden, abgelaufenen Rundenzählern, Recharge, Lade-Attacken und Schild-Serien."
+      },
+      "roundEndAlways": {
+        "Name": "Checkliste auch ohne Einträge",
+        "Hint": "Postet die Rundenende-Karte auch dann, wenn nichts zu erledigen ist (Hinweis aufs Auswechseln)."
+      },
+      "trainerRules": {
+        "Name": "Trainer-Aktionen (offiziell/wild)",
+        "Hint": "Unterscheidet offizielle und wilde Kämpfe. Trainer müssen nicht in der Initiative stehen: sie werden über ihre Pokémon gefunden, ihre Aktionen erscheinen im Battle Flow und werden mit zurückgesetzt. Im Getümmel (nur wild) kostet jeder Befehl eine Trainer-Aktion. Steht ein Trainer im Trainerbereich doch in der Initiative, bekommt er statt Initiativ-Zügen einen Zug vor Rundenende."
+      },
+      "defaultBattleMode": {
+        "Name": "Standard-Kampfart",
+        "Hint": "Kampfart für neue Kämpfe. Pro Kampf jederzeit im Battle Flow umschaltbar."
+      },
+      "trainerEndPhase": {
+        "Name": "Trainerphase vor Rundenende",
+        "Hint": "Bevor eine Runde endet, sind die Trainer nacheinander dran (Reihenfolge = Initiative ihres schnellsten Pokémon): Pokémon gratis wechseln, Trainerbereich/Getümmel wechseln, Trainer-Aktionen. Nach dem letzten Trainer beginnt die nächste Runde. Nur wenn Trainer am Kampf beteiligt sind."
+      },
+      "switchInitiative": {
+        "Name": "Initiative für Eingewechselte",
+        "Hint": "Pokémon, die während einer Runde oder in der Trainerphase dazukommen, würfeln zu Beginn der nächsten Runde automatisch Initiative. Mitten in der Runde eingewechselte Trainer-Pokémon können bis dahin nicht handeln."
+      },
+      "dockPhase": {
+        "Name": "Trainerphase im Carousel",
+        "Hint": "Zeigt die Trainerphase als Banner unter dem Carousel Combat Tracker (Trainer in Reihenfolge, aktueller hervorgehoben) und dunkelt die Pokémon-Porträts ab."
+      },
+      "trainerListStyle": {
+        "Name": "Trainer-Leiste",
+        "Hint": "Kompakt: kleine Trainerbilder nebeneinander (Details im Tooltip) – gut für große Gruppen. Liste: eine Zeile pro Trainer mit Namen und Pokémon.",
+        "compact": "Kompakt",
+        "list": "Liste"
+      },
+      "battleReport": {
+        "Name": "Kampfbericht",
+        "Hint": "Schreibt während des Kampfes mit und erstellt beim Beenden eine Zusammenfassung im Chat (Highlights, K.O.s)."
+      },
+      "battleReportJournal": {
+        "Name": "Kampfbericht als Journal",
+        "Hint": "Legt zusätzlich einen ausführlichen Bericht als Journal-Eintrag im Ordner „Kampfberichte“ an (Tabelle pro Pokémon)."
+      },
+      "battleReportPublic": {
+        "Name": "Kampfbericht für Spieler sichtbar",
+        "Hint": "Spieler dürfen den Journal-Eintrag lesen."
+      },
+      "moveMenu": {
+        "Name": "Attacken-Menü",
+        "Hint": "Zeigt unten am Bildschirm die Attacken des ausgewählten eigenen Pokémon wie in den Spielen (Klick = Attacke einsetzen, Rechtsklick = Attacke öffnen). Automatisch = aus, wenn Argon Combat HUD aktiv ist.",
+        "auto": "Automatisch (aus bei Argon)",
+        "on": "An",
+        "off": "Aus"
+      },
+      "moveMenuHideUi": {
+        "Name": "Makroleiste & Spielerliste ausblenden",
+        "Hint": "Blendet Makroleiste und Spielerliste aus, solange das Attacken-Menü offen ist."
+      },
+      "autoManeuver": {
+        "Name": "Manöver automatisch erkennen",
+        "Hint": "Wird eines der Standard-Manöver (Struggle, Clash, Evasion, Run Away …) z. B. aus einem Kompendium auf ein Pokémon oder einen Trainer gezogen, wird es automatisch als typloses Manöver markiert statt als Attacke."
+      },
+      "statusChecks": {
+        "Name": "Zugbeginn-Check bei Zuständen",
+        "Hint": "Ist ein Pokémon mit Schlaf, Verwirrung, Verliebt, Verbrennung oder Eingefroren am Zug, erscheint eine Karte mit dem passenden Wurf nach Regelbuch (Schmerzabzug eingerechnet)."
+      },
+      "ownCarousel": {
+        "Name": "Eigener Carousel-Tracker",
+        "Hint": "Zeigt oben mittig eine eigene Initiative-Leiste mit Porträts, Aktionen, Reaktion und Trainerphase – für Runden ohne „Carousel Combat Tracker“ von theripper93. Automatisch = nur, wenn dieses Modul nicht aktiv ist.",
+        "auto": "Automatisch (nur ohne Rippers Carousel)",
+        "on": "An",
+        "off": "Aus"
+      },
+      "portraitSource": {
+        "Name": "Porträtbild in Leiste und Battle Flow",
+        "Hint": "Welches Bild im eigenen Carousel und im Battle Flow gezeigt wird. Automatisch = Tokenbild, außer es ist ein Spritesheet von Pokémon Assets (ganze Animation in einem Bild) – dann das Charakterbild.",
+        "auto": "Automatisch (Spritesheets → Charakterbild)",
+        "actor": "Immer Charakterbild",
+        "token": "Immer Tokenbild"
+      },
+      "damageUndo": {
+        "Name": "Schaden rückgängig",
+        "Hint": "Unter jeder „Applied X damage“-Nachricht erscheint ein Button, der den Schaden zurückgibt (inkl. Ohnmacht und Schmerzabzug). Sichtbar für SL und den, der den Schaden angewendet hat."
+      },
+      "turnSound": {
+        "Name": "Zug-Hinweis: Ton",
+        "Hint": "Spielt einen kurzen Ton, wenn eines deiner Pokémon (oder dein Trainer in der Trainerphase) am Zug ist."
+      },
+      "turnPan": {
+        "Name": "Zug-Hinweis: Kamera und Auswahl",
+        "Hint": "Schwenkt beim eigenen Zug auf das Token und wählt es aus – damit öffnet sich auch direkt das Attacken-Menü."
+      },
+      "chatCollapse": {
+        "Name": "Alte Kampfkarten einklappen",
+        "Hint": "Rundenkarten, Rundenende, Trainerphase und Zugbeginn-Checks aus vergangenen Runden werden auf ihre Titelzeile eingeklappt. Klick auf den Titel öffnet sie wieder."
+      },
+      "moveMenuTargetHint": {
+        "Name": "Attacken-Menü: Ziel-Hinweis",
+        "Hint": "Zeigt auf jeder Attacke das Ziel (Einzelziel, alle Gegner, Bereich …) und warnt mit „!“, wenn die Zahl deiner markierten Ziele nicht passt."
+      },
+      "startAssistant": {
+        "Name": "Kampfstart-Assistent",
+        "Hint": "Beim Starten eines Kampfs fragt ein kurzer Dialog nach offiziellem/wildem Kampf, würfelt die Initiative für NPCs, zeigt fehlende Initiative und Trainer-Zuordnungen und ergänzt fehlende Manöver."
+      },
+      "combatCleanup": {
+        "Name": "Aufräumen am Kampfende",
+        "Hint": "Beim Löschen eines Kampfs: Stat-Buffs/-Debuffs und kampfbedingte Zustände (Flinch, Verwirrung, Disabled, Recharge, optional Verliebt) entfernen. Brand, Gift, Paralyse, Schlaf, Eingefroren und Kampfunfähig bleiben.",
+        "ask": "Nachfragen",
+        "auto": "Automatisch (Standardauswahl)",
+        "off": "Aus"
+      },
+      "commandCheck": {
+        "Name": "Befehlswurf ab 3 Pokémon",
+        "Hint": "Regelwerk S. 66: Befehligt ein Trainer 3 oder mehr Pokémon in der Initiative, würfelt jedes zu Zugbeginn Insight und braucht so viele Erfolge, wie Pokémon befehligt werden (Teil der Zugbeginn-Checks)."
+      },
+      "reactPrompt": {
+        "Name": "Reaktions-Hinweis",
+        "Hint": "Wird eines deiner Pokémon getroffen, erscheint unten rechts eine Karte mit Angriff, nötigen Erfolgen und Buttons für Clash, Evade und Reaktions-/Schildattacken.",
+        "players": "Nur für Spieler-Pokémon",
+        "all": "Auch für NPCs (SL)",
+        "off": "Aus"
+      }
+    },
+    "Recharge": {
+      "Tooltip": "Muss nächste Runde {count} Aktion(en) aufladen ({moves}).",
+      "Click": "Klicken: einen Recharge entfernen",
+      "Added": "<strong>{name}</strong> hat mit {move} getroffen und muss nächste Runde aufladen (insgesamt {count}).",
+      "Spent": "<strong>{name}</strong> lädt auf: die ersten {count} Aktion(en) dieser Runde sind verbraucht ({moves}).",
+      "Condition": "Muss aufladen",
+      "Description": "{count} Aktion(en) zu Rundenbeginn ({moves})"
+    },
+    "Shield": {
+      "UsedTooltip": "Schild-Attacke in dieser Runde genutzt (Serie: {streak} Runde(n)). Nächste Runde: Low Accuracy {next}.",
+      "StreakTooltip": "Schild-Serie: {streak} Runde(n). Eine Schild-Attacke in dieser Runde bekommt Low Accuracy {penalty}. Eine Runde ohne Schild setzt das zurück.",
+      "AlreadyUsed": "{name} hat in dieser Runde schon eine Schild-Attacke genutzt – nur eine pro Runde erlaubt.",
+      "PenaltyApplied": "Schild-Serie: {name} bekommt Low Accuracy {penalty} (im Genauigkeits-Modifikator eingerechnet).",
+      "Card": "<strong>{name}</strong> nutzt {move} in Folge: Low Accuracy {penalty}.",
+      "Next": "Nächste Schild-Attacke",
+      "LowAcc": "Low Accuracy"
+    },
+    "Charge": {
+      "Tooltip": "Lädt {move} auf – im nächsten eigenen Zug entfesseln (Schaden würfeln, kostet eine weitere Aktion). Ausweichen ist möglich, Clashen nur mit dieser Attacke.",
+      "Click": "Klicken: Aufladen abbrechen",
+      "Card": "<strong>{name}</strong> lädt {move} auf!",
+      "Unleash": "{name} kann jetzt {move} entfesseln – Schaden würfeln.",
+      "UnleashShort": "Jetzt entfesseln",
+      "NotCharged": "{move} ist eine Lade-Attacke und wurde noch nicht aufgeladen.",
+      "SameTurn": "{move} wurde erst in diesem Zug aufgeladen – entfesselt wird im nächsten eigenen Zug.",
+      "Skip": "{move}: kein Aufladen nötig ({reason}).",
+      "Double": "{move} braucht bei {reason} zwei Aufladeaktionen.",
+      "StillCharging": "{move} lädt noch – es braucht noch eine Aufladeaktion.",
+      "Continue": "{name} lädt {move} weiter auf (zweite Aufladeaktion).",
+      "RollDamage": "{move}: Schaden würfeln"
+    },
+    "Timer": {
+      "Tooltip": "{label}: noch {rounds} Runde(n)",
+      "TooltipOngoing": "{label}: Dauerschaden (2 Würfel am Rundenende), noch {rounds} Runde(n)",
+      "Click": "Klicken zum Entfernen",
+      "AddTooltip": "Rundenzähler hinzufügen (z. B. Dauerschaden, Blockiert, Effekte mit Rundendauer)",
+      "AddTitle": "Rundenzähler für {name}",
+      "Add": "Hinzufügen",
+      "Label": "Bezeichnung",
+      "LabelPlaceholder": "z. B. Feuerwirbel, Blockiert, Egelsamen",
+      "Rounds": "Runden",
+      "Ongoing": "Dauerschaden",
+      "OngoingHint": "Dauerschaden: am Ende jeder Runde 2 Würfel typloser Schaden. Mehrere Quellen stapeln nicht – nur die erste zählt.",
+      "DefaultLabel": "Rundeneffekt",
+      "DefaultOngoing": "Dauerschaden",
+      "RemoveTitle": "Rundenzähler entfernen",
+      "RemoveContent": "„{label}“ von {name} entfernen?"
+    },
+    "RoundEnd": {
+      "Title": "Ende von Runde {round}",
+      "Ongoing": "Dauerschaden",
+      "OngoingLine": "<strong>{name}</strong> ({label}): {damage} Schaden",
+      "ApplyDamage": "Dauerschaden anwenden",
+      "Expired": "Abgelaufen",
+      "ExpiredLine": "{label} bei <strong>{name}</strong>",
+      "Recharge": "Muss nächste Runde aufladen",
+      "RechargeLine": "<strong>{name}</strong>: {count} Aktion(en)",
+      "Charging": "Lädt auf",
+      "ChargingLine": "<strong>{name}</strong>: {move}",
+      "Shields": "Schild-Serie",
+      "ShieldLine": "<strong>{name}</strong>: nächste Schild-Attacke mit Low Accuracy {penalty}",
+      "SwitchHint": "Jetzt kann sicher ausgewechselt werden."
+    },
+    "Mode": {
+      "official": "Offizieller Kampf",
+      "wild": "Wilder Kampf",
+      "officialTooltip": "Offizieller Kampf: Trainer bleiben im Trainerbereich, Befehle kosten keine Aktion, höchstens 2 Pokémon pro Trainer.",
+      "wildTooltip": "Wilder/inoffizieller Kampf: Trainer können ins Getümmel – dann kostet jeder Befehl an ein Pokémon eine Trainer-Aktion.",
+      "Toggle": "Klicken zum Umschalten"
+    },
+    "Trainer": {
+      "AreaTooltip": "Trainerbereich: Befehle kosten keine Aktion, der Trainer handelt im Zug seiner Pokémon (z. B. Items). Befehligt {count} Pokémon.",
+      "FrayTooltip": "Im Getümmel: jeder Befehl an ein Pokémon kostet den Trainer eine Aktion. Befehligt {count} Pokémon.",
+      "ToggleHint": "Klicken: Trainerbereich ↔ Getümmel",
+      "OfficialAreaOnly": "In offiziellen Kämpfen bleiben Trainer im Trainerbereich.",
+      "CommandCosts": "Trainer: {trainer} (im Getümmel – jeder Befehl kostet eine Aktion)",
+      "CommandFree": "Trainer: {trainer} (Trainerbereich – Befehle kostenlos)",
+      "NoTrainer": "Kein Trainer zugeordnet (wildes Pokémon)",
+      "CommandNote": "Befehl kostet {trainer} 1 Aktion ({remaining} übrig)",
+      "CommandNoneLeft": "{trainer} hat keine Aktion mehr für Befehle – das Pokémon handelt auf eigene Faust",
+      "NoCommandLeft": "{trainer} hat keine Aktion mehr für einen Befehl – {pokemon} handelt auf eigene Faust (S. 64).",
+      "CommandNoPermission": "Die Befehls-Aktion von {trainer} konnte nicht abgezogen werden (keine Berechtigung) – bitte von Hand.",
+      "CommandThree": "<strong>{name}</strong> befehligt {count} Pokémon: Jedes muss Insight würfeln und {count} Erfolge schaffen, sonst handelt es nicht wie befohlen (kostet keine Aktion).",
+      "OfficialTooMany": "Offizielle Kämpfe erlauben höchstens 2 Pokémon pro Trainer ({name}).",
+      "LinkTitle": "Trainer von {name}",
+      "LinkLabel": "Befehligt von",
+      "LinkAuto": "Automatisch (Pokémon Assets / Team / Spieler-Charakter)",
+      "LinkNone": "Keiner (wildes Pokémon)",
+      "LinkSave": "Speichern",
+      "Section": "Trainer",
+      "ChipActions": "{remaining}/{max} Aktionen",
+      "ChipArea": "Trainerbereich",
+      "ChipFray": "Im Getümmel",
+      "ChipMany": "befehligt {count} Pokémon (Insight-Wurf)"
+    },
+    "EndPhase": {
+      "Title": "Trainerphase vor Ende von Runde {round}",
+      "Short": "Trainerphase vor Rundenende",
+      "Switch": "Pokémon können jetzt gratis gewechselt werden (sicherster Zeitpunkt).",
+      "Initiative": "Eingewechselte Pokémon würfeln zu Beginn der nächsten Runde Initiative.",
+      "Fray": "Trainer können ins Getümmel gehen oder sich in den Trainerbereich zurückziehen.",
+      "Actions": "Andere Trainer-Aktionen (z. B. Items) kosten wie gewohnt eine Aktion.",
+      "PanelHint": "Gratis wechseln, Position ändern, Trainer-Aktionen nutzen – dann „Trainerzug beenden“.",
+      "Finish": "Phase beenden",
+      "FinishTitle": "Trainerphase von Runde {round} beenden?",
+      "AllReady": "Alle Trainer hatten ihren Zug.",
+      "SwitchedInMidRound": "{name} wurde mitten in der Runde eingewechselt und kann erst nächste Runde handeln.",
+      "TrainerTurn": "Trainerzug",
+      "EndTrainerTurn": "Trainerzug beenden",
+      "FinishTooltip": "Trainerphase sofort beenden und die nächste Runde starten",
+      "YourTurn": "Trainerphase: {name} ist dran!",
+      "Order": "Die Trainer sind nacheinander dran – in der Initiative-Reihenfolge ihres schnellsten Pokémon.",
+      "Compact": "Trainerphase",
+      "EndShort": "Zug beenden"
+    },
+    "MoveBar": {
+      "Power": "Stärke",
+      "Accuracy": "Genauigkeit: {dice} Würfel",
+      "Reaction": "Reaktion {n}",
+      "Used": "In dieser Runde schon genutzt",
+      "Disabled": "Gesperrt (Disable)",
+      "DisabledWarn": "{move} ist gesperrt.",
+      "Category": {
+        "physical": "Physisch",
+        "special": "Speziell",
+        "support": "Status"
+      }
+    },
+    "Report": {
+      "Title": "Kampfbericht",
+      "Folder": "Kampfberichte",
+      "Rounds": "{n} Runde(n)",
+      "Summary": "{attacks} Angriffe, {damage} Schaden",
+      "Highlights": "Highlights",
+      "KOs": "Kampfunfähig",
+      "Pokemon": "Pokémon",
+      "Trainers": "Trainer",
+      "OpenJournal": "Ausführlichen Bericht öffnen",
+      "KoLine": "<strong>{name}</strong> in Runde {round}",
+      "KoLineBy": "<strong>{name}</strong> in Runde {round} (durch {by})",
+      "KoRound": "Runde {round}",
+      "TrainerActions": "{n} Aktion(en) verbraucht",
+      "Note": "Erlittener Schaden ist exakt. Ausgeteilter Schaden wird dem Angreifer zugeordnet, der kurz vorher Schaden gewürfelt hat. Schaden am Rundenende (z. B. Verbrennung) zählt nicht als ausgeteilt. Clash/Evade = Versuche.",
+      "Highlight": {
+        "MostDamage": "Meister Schaden: <strong>{name}</strong> ({value})",
+        "BiggestHit": "Härtester Treffer: <strong>{name}</strong> mit {move} gegen {target} ({value})",
+        "MostKOs": "Meiste K.O.s: <strong>{name}</strong> ({value})",
+        "Toughest": "Zähester Brocken: <strong>{name}</strong> ({value} Schaden eingesteckt)",
+        "BestAccuracy": "Treffsicherste: <strong>{name}</strong> ({value} % Treffer)",
+        "MostReactions": "Meiste Clash/Evade: <strong>{name}</strong> ({value})"
+      },
+      "Col": {
+        "Pokemon": "Pokémon",
+        "Attacks": "Angriffe (Treffer/Fehl)",
+        "Crits": "Krit.",
+        "Dealt": "Schaden aus",
+        "Taken": "Schaden ein",
+        "ClashEvade": "Clash/Evade",
+        "Statuses": "Zustände erlitten",
+        "KO": "K.O.",
+        "Moves": "Meiste Attacken"
+      }
+    },
+    "MoveMenu": {
+      "Collapse": "Einklappen",
+      "Expand": "Attacken anzeigen",
+      "NoMoves": "Keine gelernten Attacken.",
+      "AccuracyTip": "Genauigkeit {dice} Würfel",
+      "DamageTip": "Schaden {dice} Würfel (Attribut + Stärke {power}, vor Verteidigung)",
+      "DragHint": "Ziehen zum Verschieben · Doppelklick: zurück an die Standardposition",
+      "NoManeuvers": "Keine Manöver vorhanden (siehe „Manöver reparieren“).",
+      "Ability": "Fähigkeit",
+      "Tab": {
+        "moves": "Attacken",
+        "maneuvers": "Manöver",
+        "items": "Items"
+      },
+      "Pain": "Schmerz −{n}",
+      "PainTooltip": "Schmerzabzug: {n} Würfel weniger bei Würfen (außer Vitalität und Wille)",
+      "NoItems": "Kein gehaltenes Item und keine Heil-, Beeren- oder Kampf-Items in der Tasche.",
+      "Source": {
+        "held": "gehalten",
+        "own": "bei {name}",
+        "bag": "Tasche von {name}"
+      },
+      "Pocket": {
+        "medicine": "Medizin",
+        "berry": "Beere",
+        "battle": "Kampf-Item",
+        "heldItem": "Getragen",
+        "item": "Item"
+      },
+      "ItemHint": "Klick: wie im Bogen einsetzen. Medizin geben kostet den Trainer laut Regelbuch eine Aktion (Klugheit + Medizin).",
+      "Held": "Gehalten",
+      "TargetNone": "kein Ziel markiert",
+      "TargetTooMany": "{n} Ziele markiert, die Attacke trifft nur eines",
+      "WillTooltip": "Willenskraft: {value} von {max}",
+      "TargetOverMax": "{n} Ziele markiert, dein Rang erlaubt max. {max}"
+    },
+    "Maneuvers": {
+      "Title": "Manöver reparieren",
+      "GMOnly": "Nur die Spielleitung kann das ausführen.",
+      "NoReference": "Die Manöver-Liste des Systems konnte nicht geladen werden.",
+      "AllGood": "Alle Pokémon und Trainer haben ihre Standard-Manöver korrekt.",
+      "Intro": "{count} Pokémon/Trainer brauchen eine Korrektur:",
+      "OptFlag": "Vorhandene Manöver als Manöver markieren",
+      "OptAdd": "Fehlende Standard-Manöver ergänzen",
+      "ColActor": "Pokémon / Trainer",
+      "ColFlag": "Markieren",
+      "ColAdd": "Ergänzen",
+      "Hint": "Erkannt werden die 11 Standard-Manöver des Systems an ID, englischem Namen oder Originalnamen (vor der Übersetzung). Maus über die Zahl zeigt die Manöver. Ergänzte Manöver haben englische Namen.",
+      "Apply": "Anwenden",
+      "Cancel": "Abbrechen",
+      "Done": "{flagged} Manöver markiert, {added} ergänzt."
+    },
+    "Status": {
+      "Title": "Zugbeginn: {name}",
+      "Roll": "Würfeln ({dice})",
+      "Rolled": "gewürfelt",
+      "AlreadyRolled": "Dieser Wurf wurde in diesem Zug schon gemacht.",
+      "CountsAsAction": "zählt als Aktion",
+      "Optional": "freiwillig",
+      "NothingLeft": "Keine Zustände mehr.",
+      "sleep": {
+        "Name": "Schlaf",
+        "Label": "<strong>Schlaf</strong>: Insight, Erfolge sammeln bis {needed} (bisher {total}). Bis dahin keine Aktionen.",
+        "Woke": "wacht auf ({total} Erfolge)! Handelt ab dem nächsten Zug.",
+        "Still": "schläft weiter ({total}/{needed} Erfolge)."
+      },
+      "confusion": {
+        "Name": "Verwirrung",
+        "Label": "<strong>Verwirrung</strong>: Insight − {removed} Erfolg(e) (Rang), ab {needed} handelt es diese Runde normal.",
+        "Ok": "handelt diese Runde normal ({net} Erfolge nach −{removed}).",
+        "Fail": "bleibt diese Runde verwirrt ({net} Erfolge nach −{removed}): Erfolge werden abgezogen, misslingt eine Aktion, 1 Schaden."
+      },
+      "love": {
+        "Name": "Verliebt",
+        "Label": "<strong>Verliebt</strong>: Loyalität/Insight (höherer Wert), ab {needed} Erfolgen normaler Angriff auf den Schwarm.",
+        "Ok": "reißt sich zusammen ({n} Erfolge) und greift diesen Zug normal an.",
+        "Fail": "hält sich zurück ({n} Erfolge): halber Schaden, keine Zusatzeffekte, kein Krit-Bonus gegen den Schwarm und seine Verbündeten."
+      },
+      "burn": {
+        "Name": "Verbrennung löschen",
+        "Label": "<strong>Verbrennung</strong>: Geschick + Athletik, Erfolge sammeln bis {needed} (bisher {total}).",
+        "Out": "Feuer gelöscht ({total} Erfolge)!",
+        "Still": "brennt weiter ({total}/{needed} Erfolge)."
+      },
+      "frozen": {
+        "Name": "Eingefroren",
+        "Label": "<strong>Eingefroren</strong>: kann nicht handeln. Eisblock 5 KP, Vert./Sp.Vert. 2, schwach gegen Kampf, Feuer, Gestein, Stahl (zerbricht sofort). Vor Rundenende darf es oder ein Verbündeter angreifen.",
+        "Button": "Eisblock zerbrochen",
+        "Thawed": "<strong>{name}</strong> ist aus dem Eis befreit!"
+      },
+      "command": {
+        "Name": "Befehl",
+        "Label": "<strong>Befehl</strong>: Der Trainer befehligt {needed} Pokémon – Insight, {needed} Erfolge nötig. Kostet keine Aktion.",
+        "Ok": "versteht den Befehl ({n}/{needed} Erfolge).",
+        "Fail": "versteht den Befehl nicht ({n}/{needed} Erfolge): hält die Aktion zurück, handelt nach Wesen, flieht oder wird verwirrt – SL entscheidet."
+      }
+    },
+    "Undo": {
+      "Button": "Schaden rückgängig",
+      "Tooltip": "Gibt zurück: {list}",
+      "Done": "Schaden rückgängig gemacht ({name})",
+      "Failed": "Rückgängig machen fehlgeschlagen – Details in der Konsole."
+    },
+    "Cleanup": {
+      "Title": "Kampfende – aufräumen",
+      "Intro": "Was nur für den Kampf gilt, kann jetzt entfernt werden:",
+      "Hint": "Brand, Gift, Paralyse, Schlaf, Eingefroren und Kampfunfähig bleiben bestehen. Verliebt hält laut Regelwerk außerhalb des Kampfs bis zu 24 Stunden an.",
+      "Apply": "Aufräumen",
+      "Skip": "Nichts entfernen",
+      "Stats": "Stat-Buffs/-Debuffs & Genauigkeit",
+      "Cond": {
+        "flinch": "Flinch",
+        "confused": "Verwirrung",
+        "disabled": "Disabled",
+        "recharge": "Recharge",
+        "infatuated": "Verliebt"
+      }
+    },
+    "Assistant": {
+      "Title": "Kampf starten",
+      "Mode": "Art des Kampfs",
+      "NpcInit": "Initiative der NPCs",
+      "RollNpc": "Für {n} NPC(s) ohne Initiative würfeln",
+      "PcInit": "Spieler noch ohne Initiative ({n})",
+      "NoTrainer": "Spieler-Pokémon ohne Trainer ({n})",
+      "NoTrainerHint": "Zuordnen über Pokémon Assets (Biografie), das Makro oder im Kampf über das Trainer-Symbol.",
+      "Maneuvers": "Manöver",
+      "FixManeuvers": "Fehlende/falsch markierte Manöver bei {n} Kämpfer(n) reparieren",
+      "Start": "Kampf starten",
+      "Cancel": "Abbrechen",
+      "Reset": "Aktionen & Attacken",
+      "ResetLabel": "Aktionen, Clash/Evade und benutzte Attacken für alle {n} Kämpfer (und Trainer) zurücksetzen"
+    },
+    "Carousel": {
+      "RollInit": "Initiative würfeln",
+      "Prepare": "Initiative",
+      "Rolled": "{n}/{max} gewürfelt",
+      "Start": "Kampf starten"
+    },
+    "React": {
+      "Title": "{attacker} greift {target} an!",
+      "Clash": "Clash",
+      "Evade": "Evade",
+      "ClashTip": "Mit einer Attacke dagegenhalten (System-Dialog)",
+      "ClashUsed": "Clash in dieser Runde schon benutzt",
+      "EvadeTip": "Ausweichen mit {n} Würfeln",
+      "EvadeUsed": "Evade in dieser Runde schon benutzt",
+      "Priority": "Reaktion {n}",
+      "Shield": "Schildattacke",
+      "SuccTip": "Erfolge des Angriffs – die musst du erreichen",
+      "Ignore": "Nicht reagieren",
+      "NoActions": "keine Aktionen mehr",
+      "ReactionUsed": "Reaktion in diesem Zug schon benutzt",
+      "Flinched": "zurückgeschreckt",
+      "CannotAct": "kann nicht handeln",
+      "NoToken": "Das Token ist nicht auf der aktuellen Szene.",
+      "NoButton": "Der Button im Chat wurde nicht gefunden – bitte direkt im Chat klicken.",
+      "Attack": "Angriff"
+    }
+  },
+  "PW": {
+    "Settings": {
+      "AllowAuto": {
+        "Name": "Automatischen Erfolg erlauben",
+        "Hint": "Vor Accuracy-, Clash- und Evade-Würfen kann 1 Wille für einen automatischen Erfolg ausgegeben werden (Regelbuch: nicht bei Schadenswürfen)."
+      },
+      "AllowReroll": {
+        "Name": "Neuwürfeln erlauben",
+        "Hint": "Nach dem Wurf können Fehlwürfe (1–3) neu gewürfelt werden – je Würfel 1 Wille."
+      },
+      "TrainerWill": {
+        "Name": "Trainer darf Wille zahlen",
+        "Hint": "Optional, nicht im Regelbuch: Auch der Trainer des Pokémon darf Wille für dessen Würfe ausgeben (beliebig aufgeteilt zwischen Pokémon und Trainer)."
+      },
+      "LockMode": {
+        "Name": "Neuwürfeln sperren nach …",
+        "Hint": "Ab wann ist ein Neuwurf nicht mehr möglich?",
+        "Actor": "… einem neueren Wurf desselben Pokémon/Trainers",
+        "Any": "… irgendeinem neueren Wurf im Chat",
+        "None": "… nie (nur einmal pro Wurf/Attacke)"
+      }
+    },
+    "Legend": "Willenskraft",
+    "AutoLabel": "Automatischer Erfolg (1 Wille)",
+    "AutoNone": "— nicht nutzen —",
+    "AutoHint": "Wird als +1 im Erfolgsmodifikator eingetragen. Danach ist für diese Aktion keine weitere Willensaktion möglich.",
+    "AttackUsed": "Für diese Attacke wurde bereits Wille eingesetzt (Accuracy ODER Schaden).",
+    "NoWillSource": "Keine Willensquelle mit verfügbarem Willen.",
+    "RolePokemon": "Pokémon",
+    "RoleTrainer": "Trainer",
+    "RoleGuess": "Trainer in der Szene",
+    "RerollButton": "Wille: Fehlwürfe neu würfeln",
+    "SelectHint": "Fehlwürfe anklicken, die neu gewürfelt werden sollen.",
+    "SelectAll": "Alle Fehlwürfe",
+    "Confirm": "{n} neu würfeln (max. {max})",
+    "Cancel": "Abbrechen",
+    "ChooseTitle": "Wille ausgeben",
+    "NoSelection": "Wähle zuerst mindestens einen Fehlwurf aus.",
+    "TagAuto": "Wille von {name}: automatischer Erfolg",
+    "TagReroll": "Wille ({sources}): {count} Würfel neu gewürfelt in {rounds} Runde(n) (+{gained} Erfolg/e)",
+    "Locked": "Neuwurf nicht mehr möglich – inzwischen wurde neu gewürfelt.",
+    "Applied": "Neuwurf nicht mehr möglich – der Schaden wurde bereits angewendet.",
+    "Used": "Für diesen Wurf wurde bereits Wille eingesetzt.",
+    "NotEnoughWill": "{name} hat keinen Willen mehr.",
+    "NoPermission": "Nur der Autor der Nachricht oder die Spielleitung kann hier Wille einsetzen.",
+    "LeechNote": "Hinweis: Die HP-Heilung durch Absaugen wurde beim Neuwurf nicht neu berechnet.",
+    "Error": "Willens-Neuwurf fehlgeschlagen: {msg}",
+    "Chat": {
+      "Crit": "Ein Volltreffer! ",
+      "HoldBack": "Hält sich zurück! ",
+      "Took": "{name} hat {damage} Schaden erlitten!",
+      "NoDamage": "{name} hat keinen Schaden erlitten.",
+      "Deals": "Die Attacke verursacht {damage} Schaden!",
+      "ApplyDamage": "Schaden anwenden",
+      "Recoil": "Rückstoßschaden würfeln",
+      "Clash": "Clash",
+      "Evade": "Ausweichen",
+      "Eff1": "Das ist sehr effektiv! (+1)",
+      "Eff2": "Das ist sehr effektiv! (+2)",
+      "Eff3": "Das ist sehr effektiv! (+3)",
+      "EffM1": "Das ist nicht sehr effektiv … (-1)",
+      "EffM2": "Das ist nicht sehr effektiv … (-2)",
+      "EffM3": "Das ist nicht sehr effektiv … (-3)",
+      "Immune": "Das hat keine Wirkung auf das Ziel …"
+    },
+    "SplitHint": "Pro neu gewürfeltem Würfel kostet es 1 Wille. Verteile {n} Wille auf Pokémon und/oder Trainer:",
+    "SplitSum": "Verteilt: {sum} von {n}",
+    "SpendButton": "Wille ausgeben & würfeln",
+    "TooMany": "Mehr Wille ist nicht verfügbar (max. {max} Würfel).",
+    "NotEnoughTotal": "Nicht genug Wille: {needed} benötigt, {available} verfügbar.",
+    "External": "Kein Neuwurf möglich – dieser Schaden wurde von pokerole-field (Wetter-/Feldeffekte) berechnet."
+  },
+  "PRVS": {
+    "Control": "VS-Screen",
+    "Config": {
+      "Title": "VS-Screen",
+      "SideA": "Oben (Gegner)",
+      "SideB": "Unten (Herausforderer)",
+      "None": "– keins –",
+      "DropHint": "Akteur hierher ziehen",
+      "Name": "Angezeigter Name",
+      "NamePlaceholder": "Automatisch aus den Trainernamen",
+      "Subtitle": "Titel",
+      "SubtitlePlaceholder": "z. B. Arenaleiterin",
+      "Color": "Farbe",
+      "Party": "Team-Anzeige",
+      "PartyHint": "Punkte für die Teamgröße, 0 blendet sie aus",
+      "ImageSource": "Bild",
+      "Portrait": "Porträt",
+      "Token": "Token",
+      "Mirror": "Bilder spiegeln",
+      "Swap": "Seiten tauschen",
+      "Duration": "Anzeigedauer (Sek.)",
+      "Sound": "Musik / Sound",
+      "SoundPlaceholder": "optional, Pfad zur Audiodatei",
+      "Browse": "Durchsuchen",
+      "Volume": "Lautstärke",
+      "Presets": "Vorlagen",
+      "PresetNew": "Name der neuen Vorlage",
+      "PresetSave": "Speichern",
+      "PresetLoad": "Laden",
+      "PresetDelete": "Löschen",
+      "Preview": "Vorschau nur für mich",
+      "Play": "Für alle zeigen",
+      "Stop": "Für alle beenden",
+      "Members": "Teilnehmer",
+      "Add": "Teilnehmer hinzufügen",
+      "Remove": "Entfernen",
+      "MaxMembers": "Höchstens {max} pro Seite"
+    },
+    "Notify": {
+      "Empty": "Wähle auf mindestens einer Seite einen Trainer oder ein Pokémon.",
+      "PresetSaved": "Vorlage „{name}“ gespeichert.",
+      "PresetMissing": "Keine Vorlage namens „{name}“ gefunden.",
+      "PresetNameMissing": "Gib der Vorlage zuerst einen Namen.",
+      "NotActor": "Hier kannst du nur Akteure ablegen.",
+      "GMOnly": "Nur der GM kann den VS-Screen für alle abspielen."
+    }
+  },
+  "MERGE": {
+    "Intro": "{title} ersetzt diese Module, die noch aktiv sind:",
+    "Question": "Jetzt abschalten und neu laden? Gespeicherte Daten und Einstellungen werden danach automatisch übernommen. Die alten Daten bleiben erhalten.",
+    "StillActive": "{title}: Die alten Einzelmodule sind noch aktiv – alles wirkt doppelt. Bitte in der Modulverwaltung abschalten.",
+    "PlayerWarn": "{title}: Die SL muss die alten Einzelmodule noch abschalten.",
+    "Migrated": "{title}: Daten übernommen ({docs} Dokumente, {settings} Einstellungen).",
+    "Failed": "{title}: Die Datenübernahme ist fehlgeschlagen – Details in der Konsole (F12). Die alten Daten sind unverändert."
+  }
+}
