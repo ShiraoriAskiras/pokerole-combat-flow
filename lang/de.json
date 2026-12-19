@@ -615,6 +615,14 @@
         "Name": "Trainer darf Wille zahlen",
         "Hint": "Optional, nicht im Regelbuch: Auch der Trainer des Pokémon darf Wille für dessen Würfe ausgeben (beliebig aufgeteilt zwischen Pokémon und Trainer)."
       },
+      "DamageReroll": {
+        "Name": "Wille-Neuwürfe bei Schadenswürfen",
+        "Hint": "Optional, nicht im Regelbuch: „Take your chances“ darf auch fehlgeschlagene Würfel von Schadenswürfen neu würfeln. Laut Regeln gilt der Neuwurf nur für Aktionswürfe."
+      },
+      "RerollRerolled": {
+        "Name": "Bereits neu gewürfelte Würfel erneut würfeln",
+        "Hint": "Optional, nicht im Regelbuch: Würfel, die schon aus einem Neuwurf stammen, dürfen erneut gewürfelt werden. Laut Regeln darf jeder fehlgeschlagene Würfel nur einmal neu gewürfelt werden."
+      },
       "LockMode": {
         "Name": "Neuwürfeln sperren nach …",
         "Hint": "Ab wann ist ein Neuwurf nicht mehr möglich?",
@@ -680,7 +688,8 @@
     "RerollRoundButton": "Wille: Fehlwürfe neu würfeln (pro Wille +1 Neuwurf in dieser Runde)",
     "ConfirmRound": "{n} neu würfeln (max. {max}) – je 1 Wille, pro Wille +1 Neuwurf in dieser Runde",
     "FateRound": "In dieser Runde wurde schon „Pushing Fate“ genutzt – keine Wille-Neuwürfe.",
-    "TagAutoN": "Wille von {name}: {n} automatische Erfolge"
+    "TagAutoN": "Wille von {name}: {n} automatische Erfolge",
+    "DamageRule": "Laut Regeln gelten Wille-Neuwürfe nur für Aktionswürfe, nicht für Schadenswürfe."
   },
   "PRVS": {
     "Control": "VS-Screen",

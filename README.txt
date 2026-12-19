@@ -39,11 +39,12 @@ WILLPOWER (rulebook p. 28)
 - Pushing Fate: before Accuracy, Clash and Evade rolls, spend Will for an
   automatic success (not on damage rolls). Max. Will per roll is a setting.
 - Take your chances: 1 Will gives one reroll of a failed die on every action
-  roll for the rest of the round, damage rolls included. The rerolls are
-  entered in the roll dialog automatically; you can buy them in the dialog
-  or after a roll. Not in the same round as Pushing Fate.
-- Optional: classic mode (1 Will per rerolled die) and the trainer paying
-  Will for its Pokémon.
+  roll for the rest of the round (not on damage or chance dice rolls). Each
+  die can only be rerolled once. The rerolls are entered in the roll dialog
+  automatically; you can buy them in the dialog or after a roll. Not in the
+  same round as Pushing Fate.
+- Optional: classic mode (1 Will per rerolled die), the trainer paying Will
+  for its Pokémon, rerolls on damage rolls, rerolling already rerolled dice.
 
 VS SCREEN
 A battle intro like the big trainer battles in the games: up to 7 trainers

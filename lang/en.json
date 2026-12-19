@@ -615,6 +615,14 @@
         "Name": "Trainer may pay Will",
         "Hint": "Optional, not in the rulebook: the Pokémon's trainer may also pay Will for its rolls (split freely between Pokémon and trainer)."
       },
+      "DamageReroll": {
+        "Name": "Will rerolls on damage rolls",
+        "Hint": "Optional, not in the rulebook: “Take your chances” may also reroll failed dice of damage rolls. By the rules, only action rolls can be rerolled."
+      },
+      "RerollRerolled": {
+        "Name": "Reroll already rerolled dice",
+        "Hint": "Optional, not in the rulebook: dice that already came from a reroll may be rerolled again. By the rules, each failed die can only be rerolled once."
+      },
       "LockMode": {
         "Name": "Lock rerolls after …",
         "Hint": "When is a reroll no longer possible?",
@@ -680,7 +688,8 @@
     "RerollRoundButton": "Will: reroll failed dice (+1 reroll this round per Will)",
     "ConfirmRound": "Reroll {n} (max. {max}) – 1 Will each, +1 reroll this round per Will",
     "FateRound": "Pushing Fate was used this round – no Will rerolls.",
-    "TagAutoN": "{name}'s Will: {n} automatic successes"
+    "TagAutoN": "{name}'s Will: {n} automatic successes",
+    "DamageRule": "By the rules, Will rerolls only apply to action rolls, not to damage rolls."
   },
   "PRVS": {
     "Control": "VS screen",

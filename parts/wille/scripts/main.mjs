@@ -38,6 +38,14 @@ Hooks.once("init", async () => {
     name: "PW.Settings.TrainerWill.Name", hint: "PW.Settings.TrainerWill.Hint",
     scope: "world", config: true, type: Boolean, default: false
   });
+  __settings.register("damageReroll", {
+    name: "PW.Settings.DamageReroll.Name", hint: "PW.Settings.DamageReroll.Hint",
+    scope: "world", config: true, type: Boolean, default: false
+  });
+  __settings.register("rerollRerolled", {
+    name: "PW.Settings.RerollRerolled.Name", hint: "PW.Settings.RerollRerolled.Hint",
+    scope: "world", config: true, type: Boolean, default: false
+  });
   __settings.register("lockMode", {
     name: "PW.Settings.LockMode.Name", hint: "PW.Settings.LockMode.Hint",
     scope: "world", config: true, type: String, default: "actor",
@@ -249,11 +257,21 @@ async function chooseSplit(actor, needed) {
   }
 }
 
+function isRerollResult(li) {
+  if (li.classList.contains("pw-new")) return true;
+  const ol = li.parentElement;
+  if (!ol) return false;
+  const all = [...ol.children].filter(x => !x.classList.contains("pw-new"));
+  const n = all.filter(x => x.classList.contains("rerolled") && !x.classList.contains("pw-old")).length;
+  return n > 0 && all.indexOf(li) >= all.length - n;
+}
+
 function isFailDie(li) {
   const c = li.classList;
   if (!c.contains("die")) return false;
   if (c.contains("max") || c.contains("rerolled") || c.contains("pw-old")
     || c.contains("maxcd") || c.contains("failcd")) return false;
+  if (!__settings.get("rerollRerolled") && isRerollResult(li)) return false;
   const v = parseInt(li.textContent, 10);
   return Number.isFinite(v) && v <= 3;
 }
@@ -376,6 +394,7 @@ function attackWillUsed(cardId, exceptId = null) {
 function rerollBlockReason(message, state) {
   if (!state) return "Used";
   if (state.auto) return "Used";
+  if (state.kind === "damage" && !__settings.get("damageReroll")) return "DamageRule";
   if (state.external && !fieldRerollData(message)) return "External";
   if (roundMode() && fateUsed(actorFromUuid(state.actorUuid))) return "FateRound";
   if (!roundMode() && state.cardId && attackWillUsed(state.cardId, message.id)) return "AttackUsed";
@@ -557,7 +576,8 @@ function onRenderRollDialog(app, html) {
 
     const actor = actorFromUuid(ctx.actorUuid);
     const showAuto = __settings.get("allowAuto") && ctx.kind !== "damage";
-    const showRound = roundMode() && __settings.get("allowReroll");
+    const showRound = roundMode() && __settings.get("allowReroll")
+      && (ctx.kind !== "damage" || __settings.get("damageReroll"));
     if (!showAuto && !showRound) return;
 
     const fieldset = document.createElement("fieldset");
