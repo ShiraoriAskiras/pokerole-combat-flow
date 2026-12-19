@@ -599,7 +599,17 @@
       },
       "AllowReroll": {
         "Name": "Allow rerolls",
-        "Hint": "After the roll, failed dice (1–3) can be rerolled – 1 Will per die."
+        "Hint": "Will can buy rerolls of failed dice (1–3) – how they work depends on “Will rerolls”."
+      },
+      "RerollMode": {
+        "Name": "Will rerolls",
+        "Hint": "Rulebook (“Take your chances”): 1 Will gives one reroll of a failed die on every action roll for the rest of the round (outside combat: the scene). Classic: every rerolled die costs 1 Will.",
+        "Round": "Rulebook – per round",
+        "Die": "Classic – 1 Will per die"
+      },
+      "MaxAuto": {
+        "Name": "Max. Will for automatic successes",
+        "Hint": "How much Will may be spent on one roll for automatic successes (“Pushing Fate”). Rulebook: 1."
       },
       "TrainerWill": {
         "Name": "Trainer may pay Will",
@@ -661,7 +671,16 @@
     "SpendButton": "Spend Will & roll",
     "TooMany": "Not enough Will for more dice (max. {max}).",
     "NotEnoughTotal": "Not enough Will: {needed} needed, {available} available.",
-    "External": "Reroll not possible – this damage was calculated by pokerole-field (weather/field effects)."
+    "External": "Reroll not possible – this damage was calculated by pokerole-field (weather/field effects).",
+    "RoundRerolls": "Take your chances: {n} reroll(s) this round – already entered in the reroll field.",
+    "RoundBuy": "Spend 1 Will: +1 reroll this round",
+    "FateBlocksChances": "Pushing Fate was used this round – Take your chances is not possible.",
+    "ChancesBlocksFate": "Take your chances was used this round – no automatic success possible.",
+    "AutoAmount": "Will to spend (1 per success)",
+    "RerollRoundButton": "Will: +1 reroll this round",
+    "ConfirmRound": "Reroll {n}/1 die (1 Will)",
+    "FateRound": "Pushing Fate was used this round – no Will rerolls.",
+    "TagAutoN": "{name}'s Will: {n} automatic successes"
   },
   "PRVS": {
     "Control": "VS screen",

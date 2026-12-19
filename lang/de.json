@@ -599,7 +599,17 @@
       },
       "AllowReroll": {
         "Name": "Neuwürfeln erlauben",
-        "Hint": "Nach dem Wurf können Fehlwürfe (1–3) neu gewürfelt werden – je Würfel 1 Wille."
+        "Hint": "Mit Wille können Fehlwürfe (1–3) neu gewürfelt werden – wie genau, regelt „Wille-Neuwürfe“."
+      },
+      "RerollMode": {
+        "Name": "Wille-Neuwürfe",
+        "Hint": "Regelbuch („Take your chances“): 1 Wille gibt für den Rest der Runde (außerhalb des Kampfes: der Szene) bei jedem Aktionswurf einen Neuwurf für einen Fehlwurf. Klassisch: Jeder neu gewürfelte Würfel kostet 1 Wille.",
+        "Round": "Regelbuch – pro Runde",
+        "Die": "Klassisch – 1 Wille pro Würfel"
+      },
+      "MaxAuto": {
+        "Name": "Max. Wille für automatische Erfolge",
+        "Hint": "Wie viel Wille pro Wurf für automatische Erfolge („Pushing Fate“) ausgegeben werden darf. Regelbuch: 1."
       },
       "TrainerWill": {
         "Name": "Trainer darf Wille zahlen",
@@ -661,7 +671,16 @@
     "SpendButton": "Wille ausgeben & würfeln",
     "TooMany": "Mehr Wille ist nicht verfügbar (max. {max} Würfel).",
     "NotEnoughTotal": "Nicht genug Wille: {needed} benötigt, {available} verfügbar.",
-    "External": "Kein Neuwurf möglich – dieser Schaden wurde von pokerole-field (Wetter-/Feldeffekte) berechnet."
+    "External": "Kein Neuwurf möglich – dieser Schaden wurde von pokerole-field (Wetter-/Feldeffekte) berechnet.",
+    "RoundRerolls": "Take your chances: {n} Neuwurf/Neuwürfe in dieser Runde – bereits im Neuwurf-Feld eingetragen.",
+    "RoundBuy": "1 Wille ausgeben: +1 Neuwurf in dieser Runde",
+    "FateBlocksChances": "In dieser Runde wurde schon „Pushing Fate“ genutzt – „Take your chances“ ist nicht möglich.",
+    "ChancesBlocksFate": "In dieser Runde wurde schon „Take your chances“ genutzt – kein automatischer Erfolg möglich.",
+    "AutoAmount": "Wille ausgeben (1 pro Erfolg)",
+    "RerollRoundButton": "Wille: +1 Neuwurf in dieser Runde",
+    "ConfirmRound": "{n}/1 Würfel neu würfeln (1 Wille)",
+    "FateRound": "In dieser Runde wurde schon „Pushing Fate“ genutzt – keine Wille-Neuwürfe.",
+    "TagAutoN": "Wille von {name}: {n} automatische Erfolge"
   },
   "PRVS": {
     "Control": "VS-Screen",

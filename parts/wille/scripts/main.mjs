@@ -24,6 +24,16 @@ Hooks.once("init", async () => {
     name: "PW.Settings.AllowReroll.Name", hint: "PW.Settings.AllowReroll.Hint",
     scope: "world", config: true, type: Boolean, default: true
   });
+  __settings.register("rerollMode", {
+    name: "PW.Settings.RerollMode.Name", hint: "PW.Settings.RerollMode.Hint",
+    scope: "world", config: true, type: String, default: "round",
+    choices: { round: "PW.Settings.RerollMode.Round", die: "PW.Settings.RerollMode.Die" }
+  });
+  __settings.register("maxAuto", {
+    name: "PW.Settings.MaxAuto.Name", hint: "PW.Settings.MaxAuto.Hint",
+    scope: "world", config: true, type: Number, default: 1,
+    range: { min: 1, max: 5, step: 1 }
+  });
   __settings.register("trainerWill", {
     name: "PW.Settings.TrainerWill.Name", hint: "PW.Settings.TrainerWill.Hint",
     scope: "world", config: true, type: Boolean, default: false
@@ -79,6 +89,48 @@ function actorFromUuid(uuid) {
 
 const willOf = (actor) => Number(actor?.system?.will?.value ?? 0);
 const willMaxOf = (actor) => Number(actor?.system?.will?.max ?? 0);
+
+const roundMode = () => __settings.get("rerollMode") === "round";
+
+function roundKey() {
+  const c = game.combat;
+  if (c?.started) return `${c.id}:${c.round}`;
+  return `scene:${canvas?.scene?.id ?? "none"}`;
+}
+
+function rerollsOf(actor) {
+  const f = actor?.getFlag?.(HOST_ID, "willRerolls");
+  return f?.key === roundKey() ? (Number(f.count) || 0) : 0;
+}
+
+async function addRerolls(actor, n = 1) {
+  if (!actor) return;
+  await actor.setFlag(HOST_ID, "willRerolls", { key: roundKey(), count: rerollsOf(actor) + n });
+}
+
+function fateUsed(actor) {
+  return actor?.getFlag?.(HOST_ID, "willFate") === roundKey();
+}
+
+async function markFate(actor) {
+  if (actor) await actor.setFlag(HOST_ID, "willFate", roundKey());
+}
+
+async function payOne(actor) {
+  const sources = getWillSources(actor).filter(s => willOf(s.actor) >= 1);
+  if (!sources.length) {
+    ui.notifications.warn(t("NoWillSource"));
+    return null;
+  }
+  if (sources.length === 1) {
+    await spendWill(sources[0].actor, 1);
+    return [{ actor: sources[0].actor, amount: 1 }];
+  }
+  const split = await chooseSplit(actor, 1);
+  if (!split) return null;
+  for (const part of split) await spendWill(part.actor, part.amount);
+  return split;
+}
 
 function findTrainer(actor) {
   if (!actor || actor.type !== "pokemon") return null;
@@ -256,7 +308,8 @@ function rerollBlockReason(message, state) {
   if (!state) return "Used";
   if (state.auto) return "Used";
   if (state.external) return "External";
-  if (state.cardId && attackWillUsed(state.cardId, message.id)) return "AttackUsed";
+  if (roundMode() && fateUsed(actorFromUuid(state.actorUuid))) return "FateRound";
+  if (!roundMode() && state.cardId && attackWillUsed(state.cardId, message.id)) return "AttackUsed";
   if (state.damageApplied) return "Applied";
   if (isLocked(message)) return "Locked";
   return null;
@@ -433,21 +486,68 @@ function onRenderRollDialog(app, html) {
       form.addEventListener("submit", (ev) => remember(ev.submitter?.dataset?.action ?? ev.submitter?.dataset?.button), true);
     }
 
-    if (!__settings.get("allowAuto")) return;
-    if (ctx.kind === "damage") return;
+    const actor = actorFromUuid(ctx.actorUuid);
+    const showAuto = __settings.get("allowAuto") && ctx.kind !== "damage";
+    const showRound = roundMode() && __settings.get("allowReroll");
+    if (!showAuto && !showRound) return;
 
     const fieldset = document.createElement("fieldset");
     fieldset.className = "pw-will";
     fieldset.innerHTML = `<legend><i class="fa-solid fa-fire"></i> ${t("Legend")}</legend>`;
 
-    const actor = actorFromUuid(ctx.actorUuid);
     const sources = getWillSources(actor).filter(s => willOf(s.actor) >= 1);
+    const rerollInput = form.querySelector("[name=rerollBonus]");
 
-    if (ctx.cardId && attackWillUsed(ctx.cardId)) {
+    if (showRound) {
+      const have = rerollsOf(actor);
+      if (rerollInput && have && !ctx.rrApplied) {
+        rerollInput.value = (Number(rerollInput.value) || 0) + have;
+        ctx.rrApplied = true;
+      }
+      const info = document.createElement("p");
+      info.className = "pw-hint pw-round-info";
+      const refreshInfo = () => { info.textContent = t("RoundRerolls", { n: rerollsOf(actor) }); };
+      refreshInfo();
+      fieldset.append(info);
+      if (fateUsed(actor)) {
+        fieldset.insertAdjacentHTML("beforeend", `<p class="pw-hint">${t("FateBlocksChances")}</p>`);
+      } else if (sources.length && rerollInput) {
+        const buy = document.createElement("button");
+        buy.type = "button";
+        buy.className = "pw-buy-reroll";
+        buy.innerHTML = `<i class="fa-solid fa-dice"></i> ${t("RoundBuy")}`;
+        buy.addEventListener("click", async (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          buy.disabled = true;
+          try {
+            const paid = await payOne(actor);
+            if (!paid) return;
+            await addRerolls(actor, 1);
+            rerollInput.value = (Number(rerollInput.value) || 0) + 1;
+            refreshInfo();
+            const sel = fieldset.querySelector(".pw-auto-source");
+            if (sel) {
+              if (sel.value) { sel.value = ""; sel.dispatchEvent(new Event("change")); }
+              sel.disabled = true;
+            }
+          } catch (err) {
+            ui.notifications.error(err.message);
+          } finally {
+            buy.disabled = (ctx.autoAmount ?? 0) > 0;
+          }
+        });
+        fieldset.append(buy);
+      }
+    }
+
+    if (showAuto && roundMode() && rerollsOf(actor) > 0) {
+      fieldset.insertAdjacentHTML("beforeend", `<p class="pw-hint">${t("ChancesBlocksFate")}</p>`);
+    } else if (showAuto && ctx.cardId && attackWillUsed(ctx.cardId)) {
       fieldset.insertAdjacentHTML("beforeend", `<p class="pw-hint">${t("AttackUsed")}</p>`);
     } else if (!sources.length) {
       fieldset.insertAdjacentHTML("beforeend", `<p class="pw-hint">${t("NoWillSource")}</p>`);
-    } else {
+    } else if (showAuto) {
       const opts = sources.map(s =>
         `<option value="${s.actor.uuid}">${foundry.utils.escapeHTML(sourceLabel(s))}</option>`).join("");
       fieldset.insertAdjacentHTML("beforeend", `
@@ -457,19 +557,35 @@ function onRenderRollDialog(app, html) {
         </div>
         <p class="pw-hint">${t("AutoHint")}</p>`);
 
+      const maxAuto = Math.max(1, Math.floor(Number(__settings.get("maxAuto")) || 1));
+      if (maxAuto > 1) {
+        fieldset.insertAdjacentHTML("beforeend", `
+          <div class="form-group">
+            <label>${t("AutoAmount")}</label>
+            <input type="number" class="pw-auto-amount" value="1" min="1" max="${maxAuto}" step="1"/>
+          </div>`);
+      }
       const select = fieldset.querySelector(".pw-auto-source");
+      const amountInput = fieldset.querySelector(".pw-auto-amount");
       const bonus = form.querySelector("[name=constantBonus]");
-      let applied = false;
-      select.addEventListener("change", () => {
-        const on = !!select.value;
-        if (bonus) {
-          const cur = Number(bonus.value) || 0;
-          if (on && !applied) bonus.value = cur + 1;
-          if (!on && applied) bonus.value = cur - 1;
+      let applied = 0;
+      const apply = () => {
+        let n = 0;
+        if (select.value) {
+          const src = actorFromUuid(select.value);
+          const want = amountInput ? Math.floor(Number(amountInput.value) || 1) : 1;
+          n = Math.max(1, Math.min(want, maxAuto, willOf(src)));
+          if (amountInput && Number(amountInput.value) !== n) amountInput.value = n;
         }
-        applied = on;
+        if (bonus) bonus.value = (Number(bonus.value) || 0) - applied + n;
+        applied = n;
         ctx.autoSource = select.value || null;
-      });
+        ctx.autoAmount = n;
+        const buy = fieldset.querySelector(".pw-buy-reroll");
+        if (buy) buy.disabled = n > 0;
+      };
+      select.addEventListener("change", apply);
+      amountInput?.addEventListener("input", apply);
     }
 
     const anchor = form.querySelector("[name=poolBonus]")?.closest(".form-group");
@@ -533,9 +649,11 @@ Hooks.on("preCreateChatMessage", (message) => {
 
     if (ctx.submitted && ctx.autoSource && __settings.get("allowAuto")) {
       const src = actorFromUuid(ctx.autoSource);
+      const amount = Math.max(1, Number(ctx.autoAmount) || 1);
       if (src) {
-        state.auto = { source: src.uuid, sourceName: src.name };
-        spendWill(src).catch(err => ui.notifications.error(err.message));
+        state.auto = { source: src.uuid, sourceName: src.name, amount };
+        spendWill(src, amount).catch(err => ui.notifications.error(err.message));
+        if (roundMode()) markFate(actorFromUuid(ctx.actorUuid)).catch(() => {});
       }
     }
 
@@ -565,7 +683,7 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
 
     if (state.auto) {
       content.insertAdjacentHTML("afterbegin",
-        `<div class="pw-tag"><i class="fa-solid fa-fire"></i>${foundry.utils.escapeHTML(t("TagAuto", { name: state.auto.sourceName }))}</div>`);
+        `<div class="pw-tag"><i class="fa-solid fa-fire"></i>${foundry.utils.escapeHTML((state.auto.amount ?? 1) > 1 ? t("TagAutoN", { name: state.auto.sourceName, n: state.auto.amount }) : t("TagAuto", { name: state.auto.sourceName }))}</div>`);
     }
     if (state.reroll) {
       content.insertAdjacentHTML("afterbegin",
@@ -593,7 +711,7 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
 });
 
 function showIdleBar(message, html, content, bar) {
-  bar.innerHTML = `<button type="button" data-pw="start"><i class="fa-solid fa-fire"></i> ${t("RerollButton")}</button>`;
+  bar.innerHTML = `<button type="button" data-pw="start"><i class="fa-solid fa-fire"></i> ${t(roundMode() ? "RerollRoundButton" : "RerollButton")}</button>`;
   bar.querySelector("[data-pw=start]").addEventListener("click", ev => {
     ev.preventDefault();
     ev.stopPropagation();
@@ -627,10 +745,10 @@ function startSelection(message, html, content, bar) {
     <button type="button" data-pw="go"><i class="fa-solid fa-dice"></i> <span></span></button>
     <button type="button" data-pw="cancel"><i class="fa-solid fa-xmark"></i> ${t("Cancel")}</button>`;
   const goLabel = bar.querySelector("[data-pw=go] span");
-  const maxDice = totalWill(actorFromUuid(getState(message)?.actorUuid));
+  const maxDice = roundMode() ? 1 : totalWill(actorFromUuid(getState(message)?.actorUuid));
   const selectedCount = () => dice.filter(d => d.classList.contains("pw-selected")).length;
   const refresh = () => {
-    goLabel.textContent = t("Confirm", { n: selectedCount(), max: maxDice });
+    goLabel.textContent = roundMode() ? t("ConfirmRound", { n: selectedCount() }) : t("Confirm", { n: selectedCount(), max: maxDice });
   };
   refresh();
 
@@ -717,12 +835,21 @@ async function performReroll(message, selected) {
     }
 
     const actor = actorFromUuid(state.actorUuid);
-    const split = await chooseSplit(actor, picks.length);
-    if (!split) return false;
-
-    for (const part of split) {
-      await spendWill(part.actor, part.amount);
-      spent.push(part);
+    const round = roundMode();
+    if (round && picks.length > 1) picks.length = 1;
+    let split;
+    if (round) {
+      split = await payOne(actor);
+      if (!split) return false;
+      spent.push(...split);
+      await addRerolls(actor, 1);
+    } else {
+      split = await chooseSplit(actor, picks.length);
+      if (!split) return false;
+      for (const part of split) {
+        await spendWill(part.actor, part.amount);
+        spent.push(part);
+      }
     }
 
     const roll = await new Roll(`${picks.length}d6`).evaluate();
@@ -897,10 +1024,14 @@ function updateDamage(doc, blocks, newCounts, state) {
     lastBefore = base;
   });
 
+  const oldRecoil = doc.querySelector("[data-action=recoil]");
+  const recoil = state.recoil ?? (oldRecoil
+    ? { actorId: oldRecoil.dataset.actorId, tokenUuid: oldRecoil.dataset.tokenUuid || null, label: oldRecoil.textContent }
+    : null);
   for (const div of [...doc.children]) {
     if (div.matches("div.pokerole") && div.querySelector("[data-action=applyDamage],[data-action=recoil]")) div.remove();
   }
-  if (lastDamage > 0 && (updates.length || state.recoil)) {
+  if (lastDamage > 0 && (updates.length || recoil)) {
     const wrap = document.createElement("div");
     wrap.className = "pokerole";
     const bar = document.createElement("div");
@@ -916,15 +1047,19 @@ function updateDamage(doc, blocks, newCounts, state) {
       b.textContent = t("Chat.ApplyDamage");
       bar.append(b);
     }
-    if (state.recoil) {
+    if (recoil) {
       const b = document.createElement("button");
       b.className = "chat-action";
       b.setAttribute("data-action", "recoil");
-      b.setAttribute("data-actor-id", state.recoil.actorId);
-      if (state.recoil.tokenUuid) b.setAttribute("data-token-uuid", state.recoil.tokenUuid);
+      b.setAttribute("data-actor-id", recoil.actorId);
+      if (recoil.tokenUuid) b.setAttribute("data-token-uuid", recoil.tokenUuid);
       b.setAttribute("data-damage-before-effectiveness", String(lastBefore));
-      b.setAttribute("data-pw-i18n", "Chat.Recoil");
-      b.textContent = t("Chat.Recoil");
+      if (recoil.label && !state.recoil) {
+        b.textContent = recoil.label;
+      } else {
+        b.setAttribute("data-pw-i18n", "Chat.Recoil");
+        b.textContent = t("Chat.Recoil");
+      }
       bar.append(b);
     }
     doc.append(wrap);
