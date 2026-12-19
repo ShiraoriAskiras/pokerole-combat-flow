@@ -116,17 +116,21 @@ async function markFate(actor) {
   if (actor) await actor.setFlag(HOST_ID, "willFate", roundKey());
 }
 
-async function payOne(actor) {
+async function payOne(actor, n = 1) {
   const sources = getWillSources(actor).filter(s => willOf(s.actor) >= 1);
   if (!sources.length) {
     ui.notifications.warn(t("NoWillSource"));
     return null;
   }
   if (sources.length === 1) {
-    await spendWill(sources[0].actor, 1);
-    return [{ actor: sources[0].actor, amount: 1 }];
+    if (willOf(sources[0].actor) < n) {
+      ui.notifications.warn(t("NotEnoughTotal", { needed: n, available: willOf(sources[0].actor) }));
+      return null;
+    }
+    await spendWill(sources[0].actor, n);
+    return [{ actor: sources[0].actor, amount: n }];
   }
-  const split = await chooseSplit(actor, 1);
+  const split = await chooseSplit(actor, n);
   if (!split) return null;
   for (const part of split) await spendWill(part.actor, part.amount);
   return split;
@@ -254,13 +258,78 @@ function isFailDie(li) {
   return Number.isFinite(v) && v <= 3;
 }
 
+const SUCCESS_RE = /-?\d+\s+(?:total\s+)?success/i;
+
+function fieldRerollData(message) {
+  const d = message?.flags?.["pokerole-field"]?.reroll;
+  return d && Array.isArray(d.blocks) && d.blocks.length ? d : null;
+}
+
+function updateFieldDamage(doc, newCounts, data) {
+  const lines = [...doc.querySelectorAll("p.pkf-dmg-line")];
+  if (lines.length !== data.blocks.length) return data;
+  const btn = doc.querySelector("[data-action=applyDamage]");
+  let updates = [];
+  try { updates = btn ? JSON.parse(btn.getAttribute("data-damage-updates") || "[]") : []; } catch (err) { updates = []; }
+  const factor = Number(data.factor) || 1;
+  data.blocks.forEach((b, k) => {
+    const succ = newCounts[k];
+    if (succ === undefined) return;
+    const nb = succ > 0 ? Math.max(Math.floor(succ * factor), 1) : 1;
+    const delta = nb - b.base;
+    if (delta <= 0) return;
+    b.base = nb;
+    if (b.immune || !b.dmg) return;
+    b.dmg += delta;
+    const span = lines[k].querySelector(".pkf-i18n");
+    if (span?.dataset.pkfF) {
+      try {
+        const f = JSON.parse(span.dataset.pkfF);
+        f.a = { ...(f.a ?? {}), n: b.dmg };
+        span.dataset.pkfF = JSON.stringify(f);
+        const args = Object.fromEntries(Object.entries(f.a).map(([x, v]) => [x, typeof v === "object" ? "" : v]));
+        span.textContent = game.i18n.format(f.k, args);
+      } catch (err) { }
+    }
+    const u = b.target && updates.find(x => x.tokenUuid === b.target.tokenUuid && x.actorId === b.target.actorId);
+    if (u) u.damage = b.dmg;
+  });
+  if (btn) btn.setAttribute("data-damage-updates", JSON.stringify(updates));
+  const rb = doc.querySelector("[data-action=recoil]");
+  if (rb) rb.setAttribute("data-damage-before-effectiveness", String(data.blocks.at(-1)?.base ?? 1));
+  if (data.leech && !doc.querySelector(".pw-leech")) {
+    const p = document.createElement("p");
+    p.className = "pw-leech";
+    p.append(locEl("i", "LeechNote"));
+    doc.append(p);
+  }
+  return data;
+}
+
 function findBlocks(root) {
-  return [...root.querySelectorAll(".dice-tooltip")].map(tooltip => {
-    let b = tooltip.previousElementSibling;
-    for (let i = 0; i < 3 && b && b.tagName !== "B"; i++) b = b.previousElementSibling;
-    if (b?.tagName !== "B") b = null;
+  const order = [];
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (n.classList?.contains("dice-tooltip")) order.push({ type: "t", el: n });
+    else if (n.tagName === "B" && SUCCESS_RE.test(n.textContent ?? "")) order.push({ type: "b", el: n });
+  }
+  const tipIdx = order.map((x, i) => x.type === "t" ? i : -1).filter(i => i >= 0);
+  const used = new Set();
+  return tipIdx.map((ti, k) => {
+    const prevTip = k > 0 ? tipIdx[k - 1] : -1;
+    const nextTip = k + 1 < tipIdx.length ? tipIdx[k + 1] : order.length;
+    let b = null;
+    for (let i = ti - 1; i > prevTip; i--) {
+      if (order[i].type === "b" && !used.has(order[i].el)) { b = order[i].el; break; }
+    }
+    if (!b) {
+      for (let i = ti + 1; i < nextTip; i++) {
+        if (order[i].type === "b" && !used.has(order[i].el)) { b = order[i].el; break; }
+      }
+    }
+    if (b) used.add(b);
     const m = b?.textContent.match(/-?\d+/);
-    return { tooltip, b, count: m ? parseInt(m[0], 10) : 0 };
+    return { tooltip: order[ti].el, b, count: m ? parseInt(m[0], 10) : 0 };
   });
 }
 
@@ -307,7 +376,7 @@ function attackWillUsed(cardId, exceptId = null) {
 function rerollBlockReason(message, state) {
   if (!state) return "Used";
   if (state.auto) return "Used";
-  if (state.external) return "External";
+  if (state.external && !fieldRerollData(message)) return "External";
   if (roundMode() && fateUsed(actorFromUuid(state.actorUuid))) return "FateRound";
   if (!roundMode() && state.cardId && attackWillUsed(state.cardId, message.id)) return "AttackUsed";
   if (state.damageApplied) return "Applied";
@@ -745,10 +814,10 @@ function startSelection(message, html, content, bar) {
     <button type="button" data-pw="go"><i class="fa-solid fa-dice"></i> <span></span></button>
     <button type="button" data-pw="cancel"><i class="fa-solid fa-xmark"></i> ${t("Cancel")}</button>`;
   const goLabel = bar.querySelector("[data-pw=go] span");
-  const maxDice = roundMode() ? 1 : totalWill(actorFromUuid(getState(message)?.actorUuid));
+  const maxDice = totalWill(actorFromUuid(getState(message)?.actorUuid));
   const selectedCount = () => dice.filter(d => d.classList.contains("pw-selected")).length;
   const refresh = () => {
-    goLabel.textContent = roundMode() ? t("ConfirmRound", { n: selectedCount() }) : t("Confirm", { n: selectedCount(), max: maxDice });
+    goLabel.textContent = roundMode() ? t("ConfirmRound", { n: selectedCount(), max: maxDice }) : t("Confirm", { n: selectedCount(), max: maxDice });
   };
   refresh();
 
@@ -836,13 +905,12 @@ async function performReroll(message, selected) {
 
     const actor = actorFromUuid(state.actorUuid);
     const round = roundMode();
-    if (round && picks.length > 1) picks.length = 1;
     let split;
     if (round) {
-      split = await payOne(actor);
+      split = await payOne(actor, picks.length);
       if (!split) return false;
       spent.push(...split);
-      await addRerolls(actor, 1);
+      await addRerolls(actor, picks.length);
     } else {
       split = await chooseSplit(actor, picks.length);
       if (!split) return false;
@@ -876,15 +944,22 @@ async function performReroll(message, selected) {
     });
 
     let finalDoc = doc;
+    const extra = {};
     switch (state.kind) {
       case "accuracy": updateAccuracy(doc, state, newCounts[0] ?? 0); break;
-      case "damage": updateDamage(doc, blocks, newCounts, state); break;
+      case "damage": {
+        const fd = state.external ? fieldRerollData(message) : null;
+        if (fd) extra["flags.pokerole-field.reroll"] = updateFieldDamage(doc, newCounts, foundry.utils.deepClone(fd));
+        else updateDamage(doc, blocks, newCounts, state);
+        break;
+      }
       case "clash": finalDoc = updateClash(doc, blocks, message, oldCounts[0] ?? 0, newCounts[0] ?? 0); break;
       default: break;
     }
 
     const gained = gainedPerBlock.reduce((a, b) => a + b, 0);
     await message.update({
+      ...extra,
       content: finalDoc.innerHTML,
       [`flags.${HOST_ID}.state.reroll`]: mergeReroll(state.reroll, split, picks.length, gained)
     });
