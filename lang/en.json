@@ -689,7 +689,8 @@
     "ConfirmRound": "Reroll {n} (max. {max}) – 1 Will each, +1 reroll this round per Will",
     "FateRound": "Pushing Fate was used this round – no Will rerolls.",
     "TagAutoN": "{name}'s Will: {n} automatic successes",
-    "DamageRule": "By the rules, Will rerolls only apply to action rolls, not to damage rolls."
+    "DamageRule": "By the rules, Will rerolls only apply to action rolls, not to damage rolls.",
+    "TagFateFloor": "Pushing Fate cannot be removed: penalties only reduce rolled successes ({before} → {after})."
   },
   "PRVS": {
     "Control": "VS screen",

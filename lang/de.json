@@ -689,7 +689,8 @@
     "ConfirmRound": "{n} neu würfeln (max. {max}) – je 1 Wille, pro Wille +1 Neuwurf in dieser Runde",
     "FateRound": "In dieser Runde wurde schon „Pushing Fate“ genutzt – keine Wille-Neuwürfe.",
     "TagAutoN": "Wille von {name}: {n} automatische Erfolge",
-    "DamageRule": "Laut Regeln gelten Wille-Neuwürfe nur für Aktionswürfe, nicht für Schadenswürfe."
+    "DamageRule": "Laut Regeln gelten Wille-Neuwürfe nur für Aktionswürfe, nicht für Schadenswürfe.",
+    "TagFateFloor": "Pushing Fate ist nicht entfernbar: Abzüge mindern nur gewürfelte Erfolge ({before} → {after})."
   },
   "PRVS": {
     "Control": "VS-Screen",

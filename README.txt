@@ -37,7 +37,9 @@ MORE
 
 WILLPOWER (rulebook p. 28)
 - Pushing Fate: before Accuracy, Clash and Evade rolls, spend Will for an
-  automatic success (not on damage rolls). Max. Will per roll is a setting.
+  automatic success (not on damage rolls). These successes cannot be removed:
+  penalties (pain, low accuracy, lowered accuracy) only reduce rolled
+  successes. Max. Will per roll is a setting.
 - Take your chances: 1 Will gives one reroll of a failed die on every action
   roll for the rest of the round (not on damage or chance dice rolls). Each
   die can only be rerolled once. The rerolls are entered in the roll dialog

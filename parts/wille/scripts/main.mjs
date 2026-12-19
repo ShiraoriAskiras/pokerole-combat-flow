@@ -698,6 +698,52 @@ const FLAVOR_MATCH = {
   evade: f => /^Evade$/i.test(f.trim())
 };
 
+function fateFloor(data) {
+  try {
+    const ctx = pending;
+    if (!ctx?.submitted || !ctx.autoSource || !__settings.get("allowAuto")) return;
+    if (!["accuracy", "clash", "evade"].includes(ctx.kind)) return;
+    if (Date.now() - ctx.time > PENDING_TTL) return;
+    if (!data || typeof data !== "object" || data instanceof foundry.abstract.DataModel) return;
+    const content = String(data.content ?? "");
+    if (!content.includes("dice-rolls") || isChanceMessage({ content })) return;
+    if (!FLAVOR_MATCH[ctx.kind]?.(String(data.flavor ?? ""))) return;
+    const amount = Math.max(1, Number(ctx.autoAmount) || 1);
+    const doc = document.createElement("div");
+    doc.innerHTML = content;
+    const blocks = findBlocks(doc);
+    const blk = blocks[0];
+    if (!blk?.b) return;
+    const old = blk.count;
+    if (old - amount >= 0) return;
+    blk.b.innerHTML = blk.b.innerHTML.replace(/-?\d+/, String(amount));
+    let out = doc;
+    if (ctx.kind === "accuracy") {
+      updateAccuracy(doc, {
+        required: ctx.required ?? 1, canBeClashed: !!ctx.canBeClashed, canBeEvaded: !!ctx.canBeEvaded,
+        actorUuid: ctx.actorUuid, itemUuid: ctx.itemUuid ?? null
+      }, amount);
+    } else if (ctx.kind === "clash") {
+      out = updateClash(doc, blocks, data, old, amount);
+    }
+    data.content = out.innerHTML;
+    ctx.fateFloor = { before: old, after: amount };
+  } catch (err) {
+    console.error(`${MOD} |`, err);
+  }
+}
+
+Hooks.once("init", () => {
+  const cls = globalThis.ChatMessage;
+  if (!cls || cls._pwFateWrapped) return;
+  const orig = cls.createDocuments;
+  cls.createDocuments = function (data = [], operation = {}) {
+    for (const d of (Array.isArray(data) ? data : [data])) fateFloor(d);
+    return orig.call(this, data, operation);
+  };
+  cls._pwFateWrapped = true;
+});
+
 Hooks.on("preCreateChatMessage", (message) => {
   try {
     if (!pending) return;
@@ -741,6 +787,7 @@ Hooks.on("preCreateChatMessage", (message) => {
       const amount = Math.max(1, Number(ctx.autoAmount) || 1);
       if (src) {
         state.auto = { source: src.uuid, sourceName: src.name, amount };
+        if (ctx.fateFloor) state.auto.floor = ctx.fateFloor;
         spendWill(src, amount).catch(err => ui.notifications.error(err.message));
         if (roundMode()) markFate(actorFromUuid(ctx.actorUuid)).catch(() => {});
       }
@@ -771,6 +818,8 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
     if (!content) return;
 
     if (state.auto) {
+      if (state.auto.floor) content.insertAdjacentHTML("beforeend",
+        `<div class="pw-tag"><i class="fa-solid fa-shield"></i>${foundry.utils.escapeHTML(t("TagFateFloor", { before: state.auto.floor.before, after: state.auto.floor.after }))}</div>`);
       content.insertAdjacentHTML("afterbegin",
         `<div class="pw-tag"><i class="fa-solid fa-fire"></i>${foundry.utils.escapeHTML((state.auto.amount ?? 1) > 1 ? t("TagAutoN", { name: state.auto.sourceName, n: state.auto.amount }) : t("TagAuto", { name: state.auto.sourceName }))}</div>`);
     }
