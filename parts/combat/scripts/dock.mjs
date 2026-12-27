@@ -86,13 +86,14 @@ export function registerDockHooks() {
   Hooks.on("updateCombat", (combat, changes) => {
     if ("turn" in changes || "round" in changes || changes.flags?.[HOST_ID] || changes.flags?.["pokerole-battle-rules"]) refresh();
   });
-  Hooks.on("updateActor", refresh);
+  const inCombat = (actor) => !!game.combat?.combatants?.some(c => c.actorId === actor.id || c.actor === actor);
+  Hooks.on("updateActor", (actor) => { if (inCombat(actor)) refresh(); });
 
   bindResize();
   const phase = foundry.utils.debounce(() => renderDockPhase(), 50);
   Hooks.on("renderCombatDock", phase);
   Hooks.on("updateCombat", phase);
-  Hooks.on("updateActor", phase);
+  Hooks.on("updateActor", (actor) => { if (inCombat(actor)) phase(); });
   Hooks.on("combatDock:playIntroAnimation:finished", phase);
 }
 
